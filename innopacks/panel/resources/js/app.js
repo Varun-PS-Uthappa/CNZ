@@ -140,27 +140,27 @@ const UI = {
 
   initAIGenerate: () => {
     $(document).on("click", ".ai-generate", function (e) {
-      // 找到当前按钮所在的 form-row
+      // Find the form-row where the current button is located
       const $row = $(this).closest(".form-row");
-      // 在 row 内查找 input 或 textarea
+// Find an input or textarea within the row
       const $input = $row.find("input[data-column], textarea[data-column]");
       if ($input.length === 0) {
-        layer.msg('未找到对应输入框', { icon: 2 });
+        layer.msg('No corresponding input box found', { icon: 2 });
         return;
       }
-      // 获取字段名、语言、当前值
+// Get the field name, language, and current value
       const column = $input.data('column');
       const lang = $input.data('lang');
       const name = $input.attr('name');
       const value = $input.val();
 
-      // 组装请求数据
+// Assemble the request data
       const formData = {
         column: column,
         lang: lang,
         name: name,
         value: value,
-        // 可根据需要添加 product_id 等其它参数
+        // Other parameters such as product_id can be added as needed
       };
 
       layer.load(2, { shade: [0.3, "#fff"] });
@@ -174,7 +174,7 @@ const UI = {
           }
         })
         .catch(function (err) {
-          layer.msg(err.response?.data?.message || 'AI生成失败，请重试', { icon: 2 });
+          layer.msg(err.response?.data?.message || 'AI generation failed, please try again', { icon: 2 });
         })
         .finally(function () {
           layer.closeAll("loading");
@@ -234,7 +234,7 @@ const FileManager = {
 
     layer.open({
       type: 2,
-      title: "文件管理器",
+      title: "File Manager",
       shadeClose: false,
       shade: 0.8,
       area: ["90%", "90%"],
@@ -262,8 +262,7 @@ const Editor = {
       image_caption: true,
       imagetools_toolbar: "",
       toolbar_mode: "wrap",
-      font_formats: "微软雅黑='Microsoft YaHei';黑体=黑体;Arial=arial,helvetica,sans-serif;Arial Black=arial black,avant garde;Georgia=georgia,palatino;Helvetica=helvetica;Times New Roman=times new roman,times;Verdana=verdana,geneva",
-      fontsize_formats: "10px 12px 14px 16px 18px 24px 36px 48px 56px 72px 96px",
+      font_formats: "Microsoft YaHei='Microsoft YaHei';Helvetica=Helvetica;Arial=arial,helvetica,sans-serif;Arial Black=arial black,avant garde;Georgia=georgia,palatino;Helvetica=helvetica;Times New Roman=times new roman,times;Verdana=verdana,geneva",      fontsize_formats: "10px 12px 14px 16px 18px 24px 36px 48px 56px 72px 96px",
       lineheight_formats: "1 1.1 1.2 1.3 1.4 1.5 1.7 2.4 3 4",
       setup: Editor.setupEditor
     });

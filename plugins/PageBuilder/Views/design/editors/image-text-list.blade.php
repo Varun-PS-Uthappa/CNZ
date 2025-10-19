@@ -2,7 +2,7 @@
 <template id="module-editor-image-text-list-template">
   <div class="image-text-list-editor">
     <div class="top-spacing"></div>
-    
+
     {{-- 模块宽度设置 --}}
     <div class="editor-section">
       <div class="section-title">
@@ -11,20 +11,20 @@
       </div>
       <div class="section-content">
         <div class="segmented-buttons">
-          <div 
-            :class="['segmented-btn', { active: module.width === 'narrow' }]" 
+          <div
+            :class="['segmented-btn', { active: module.width === 'narrow' }]"
             @click="setModuleWidth('narrow')"
           >
             窄屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: module.width === 'wide' }]" 
+          <div
+            :class="['segmented-btn', { active: module.width === 'wide' }]"
             @click="setModuleWidth('wide')"
           >
             宽屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: module.width === 'full' }]" 
+          <div
+            :class="['segmented-btn', { active: module.width === 'full' }]"
             @click="setModuleWidth('full')"
           >
             全屏
@@ -40,9 +40,9 @@
         模块标题
       </div>
       <div class="section-content">
-        <text-i18n 
-          v-model="module.title" 
-          @change="onChange" 
+        <text-i18n
+          v-model="module.title"
+          @change="onChange"
           placeholder="请输入模块标题"
         ></text-i18n>
       </div>
@@ -59,26 +59,26 @@
         <div class="setting-group">
           <div class="setting-label">每行显示数量</div>
           <div class="segmented-buttons">
-            <div 
-              :class="['segmented-btn', { active: module.columns === 3 }]" 
+            <div
+              :class="['segmented-btn', { active: module.columns === 3 }]"
               @click="setColumns(3)"
             >
               3个
             </div>
-            <div 
-              :class="['segmented-btn', { active: module.columns === 4 }]" 
+            <div
+              :class="['segmented-btn', { active: module.columns === 4 }]"
               @click="setColumns(4)"
             >
               4个
             </div>
-            <div 
-              :class="['segmented-btn', { active: module.columns === 5 }]" 
+            <div
+              :class="['segmented-btn', { active: module.columns === 5 }]"
               @click="setColumns(5)"
             >
               5个
             </div>
-            <div 
-              :class="['segmented-btn', { active: module.columns === 6 }]" 
+            <div
+              :class="['segmented-btn', { active: module.columns === 6 }]"
               @click="setColumns(6)"
             >
               6个
@@ -90,10 +90,10 @@
         <div class="setting-group">
           <div class="setting-label">自动轮播</div>
           <div class="switch-wrapper">
-            <el-switch 
-              v-model="module.autoplay" 
+            <el-switch
+              v-model="module.autoplay"
               @change="onChange"
-              active-text="启用" 
+              active-text="启用"
               inactive-text="禁用"
               size="small"
             ></el-switch>
@@ -103,11 +103,11 @@
         {{-- 轮播间隔时间 --}}
         <div class="setting-group" v-if="module.autoplay">
           <div class="setting-label">轮播间隔时间</div>
-          <el-input-number 
-            v-model="module.autoplaySpeed" 
+          <el-input-number
+            v-model="module.autoplaySpeed"
             @change="onChange"
-            :min="1000" 
-            :max="10000" 
+            :min="1000"
+            :max="10000"
             :step="500"
             size="small"
             style="width: 100%;"
@@ -122,10 +122,10 @@
         <div class="setting-group">
           <div class="setting-label">显示标题</div>
           <div class="switch-wrapper">
-            <el-switch 
-              v-model="module.showNames" 
+            <el-switch
+              v-model="module.showNames"
               @change="onChange"
-              active-text="显示" 
+              active-text="显示"
               inactive-text="隐藏"
               size="small"
             ></el-switch>
@@ -135,11 +135,11 @@
         {{-- 图片高度设置 --}}
         <div class="setting-group">
           <div class="setting-label">图片高度</div>
-          <el-input-number 
-            v-model="module.itemHeight" 
+          <el-input-number
+            v-model="module.itemHeight"
             @change="onChange"
-            :min="60" 
-            :max="300" 
+            :min="60"
+            :max="300"
             :step="10"
             size="small"
             style="width: 100%;"
@@ -153,11 +153,11 @@
         {{-- 内边距设置 --}}
         <div class="setting-group">
           <div class="setting-label">内边距</div>
-          <el-input-number 
-            v-model="module.padding" 
+          <el-input-number
+            v-model="module.padding"
             @change="onChange"
-            :min="0" 
-            :max="40" 
+            :min="0"
+            :max="40"
             :step="2"
             size="small"
             style="width: 100%;"
@@ -171,11 +171,11 @@
         {{-- 边框圆角 --}}
         <div class="setting-group">
           <div class="setting-label">边框圆角</div>
-          <el-input-number 
-            v-model="module.borderRadius" 
+          <el-input-number
+            v-model="module.borderRadius"
             @change="onChange"
-            :min="0" 
-            :max="50" 
+            :min="0"
+            :max="50"
             :step="1"
             size="small"
             style="width: 100%;"
@@ -189,11 +189,11 @@
         {{-- 边框宽度 --}}
         <div class="setting-group">
           <div class="setting-label">边框宽度</div>
-          <el-input-number 
-            v-model="module.borderWidth" 
+          <el-input-number
+            v-model="module.borderWidth"
             @change="onChange"
-            :min="0" 
-            :max="10" 
+            :min="0"
+            :max="10"
             :step="1"
             size="small"
             style="width: 100%;"
@@ -207,8 +207,8 @@
         {{-- 边框颜色 --}}
         <div class="setting-group">
           <div class="setting-label">边框颜色</div>
-          <el-color-picker 
-            v-model="module.borderColor" 
+          <el-color-picker
+            v-model="module.borderColor"
             @change="onChange"
             size="small"
             style="width: 100%;"
@@ -219,8 +219,8 @@
         {{-- 边框样式 --}}
         <div class="setting-group">
           <div class="setting-label">边框样式</div>
-          <el-select 
-            v-model="module.borderStyle" 
+          <el-select
+            v-model="module.borderStyle"
             @change="onChange"
             size="small"
             style="width: 100%;"
@@ -244,17 +244,17 @@
         {{-- 图文项列表 --}}
         <div class="image-text-list" v-loading="loading">
           <template v-if="module.imageTextItems && module.imageTextItems.length">
-            <draggable 
-              ghost-class="dragabble-ghost" 
-              :list="module.imageTextItems" 
+            <draggable
+              ghost-class="dragabble-ghost"
+              :list="module.imageTextItems"
               @change="onChange"
               :options="{ animation: 330 }"
               class="image-text-draggable"
             >
                              <div v-for="(item, index) in module.imageTextItems" :key="index" class="image-text-item">
                  <div class="item-preview">
-                   <img 
-                     :src="getImageUrl(item.image)" 
+                   <img
+                     :src="getImageUrl(item.image)"
                      :alt="item.name"
                      class="preview-img"
                    >
@@ -267,17 +267,17 @@
                    </div>
                  </div>
                  <div class="item-actions">
-                   <el-button 
-                     type="primary" 
-                     size="mini" 
-                     icon="el-icon-edit" 
+                   <el-button
+                     type="primary"
+                     size="mini"
+                     icon="el-icon-edit"
                      @click="editItem(index)"
                      style="padding: 6px; min-width: 28px;"
                    ></el-button>
-                   <el-button 
-                     type="danger" 
-                     size="mini" 
-                     icon="el-icon-delete" 
+                   <el-button
+                     type="danger"
+                     size="mini"
+                     icon="el-icon-delete"
                      @click="removeItem(index)"
                      style="padding: 6px; min-width: 28px;"
                    ></el-button>
@@ -285,7 +285,7 @@
                </div>
             </draggable>
           </template>
-          
+
           {{-- 空状态 --}}
           <div v-else class="empty-state">
             <i class="el-icon-picture-outline"></i>
@@ -296,9 +296,9 @@
 
         {{-- 添加图文项按钮 --}}
         <div class="add-item-section">
-          <el-button 
-            type="primary" 
-            icon="el-icon-plus" 
+          <el-button
+            type="primary"
+            icon="el-icon-plus"
             @click="addItem"
             size="small"
             style="width: 100%;"
@@ -310,9 +310,9 @@
     </div>
 
     {{-- 图文项编辑对话框 --}}
-    <el-dialog 
-      :title="editingItemIndex === -1 ? '添加图文项' : '编辑图文项'" 
-      :visible.sync="showItemDialog" 
+    <el-dialog
+      :title="editingItemIndex === -1 ? '添加图文项' : '编辑图文项'"
+      :visible.sync="showItemDialog"
       width="500px"
       @close="closeItemDialog"
     >
@@ -320,8 +320,8 @@
         {{-- 标题 --}}
         <div class="form-group">
           <label>标题</label>
-          <el-input 
-            v-model="editingItem.name" 
+          <el-input
+            v-model="editingItem.name"
             placeholder="请输入标题"
             size="small"
           ></el-input>
@@ -330,9 +330,9 @@
         {{-- 图片 --}}
         <div class="form-group">
           <label>图片</label>
-          <single-image-selector 
-            v-model="editingItem.image" 
-            :aspectRatio="2/1" 
+          <single-image-selector
+            v-model="editingItem.image"
+            :aspectRatio="2/1"
             :targetWidth="200"
             :targetHeight="100"
           ></single-image-selector>
@@ -345,8 +345,8 @@
         {{-- 链接 --}}
         <div class="form-group">
           <label>链接 (可选)</label>
-          <link-selector 
-            v-model="editingItem.link" 
+          <link-selector
+            v-model="editingItem.link"
             placeholder="请选择或输入链接"
             :is-title="false"
           ></link-selector>
@@ -356,10 +356,10 @@
           </div>
         </div>
       </div>
-      
+
       <div slot="footer" class="dialog-footer">
         <el-button @click="closeItemDialog">取消</el-button>
-        <el-button type="primary" @click="saveItem">确定</el-button>
+        <el-button type="primary" @click="saveItem">confirm</el-button>
       </div>
     </el-dialog>
   </div>
@@ -370,7 +370,7 @@
   Vue.component('module-editor-image-text-list', {
     template: '#module-editor-image-text-list-template',
     props: ['module'],
-    
+
     data: function() {
       return {
         debounceTimer: null,
@@ -449,7 +449,7 @@
         if (this.debounceTimer) {
           clearTimeout(this.debounceTimer);
         }
-        
+
         // 设置新的定时器
         this.debounceTimer = setTimeout(() => {
           this.$emit('on-changed', this.module);
@@ -501,13 +501,13 @@
 
       removeItem(index) {
         this.$confirm('确定要删除这个图文项吗？', '提示', {
-          confirmButtonText: '确定',
+          confirmButtonText: 'confirm',
           cancelButtonText: '取消',
           type: 'warning'
         }).then(() => {
           this.module.imageTextItems.splice(index, 1);
           this.onChange();
-          this.$message.success('删除成功');
+          this.$message.success('deleted_success');
         }).catch(() => {
           // 用户取消删除
         });
@@ -589,4 +589,4 @@
       }
     }
   });
-</script> 
+</script>

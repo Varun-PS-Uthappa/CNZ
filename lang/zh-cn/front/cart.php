@@ -17,7 +17,7 @@ return [
     'price'       => '单价',
     'product'     => '产品',
     'quantity'    => '数量',
-    'select_all'  => '全选',
+    'select_all'  => 'Select All',
     'selected'    => '已选择',
     'subtotal'    => '小计',
     'total'       => '总计',

@@ -1,17 +1,18 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
 return [
-    'title'       => 'InnoShop Admin Panel',
-    'keywords'    => 'InnoShop, Innovation, Open Source, E-commerce, Laravel, Multilingual, Multi-currency, Hook, Plugin Architecture, Flexible, Powerful',
-    'description' => 'InnoShop - An Innovative Open Source E-commerce System',
-    'login_index' => 'InnoShop Admin Login',
+    'title'       => 'Coorg Natural Admin Panel',
+    'keywords'    => 'Coorg Natural, Natural Products, Coffee, Cocoa, Spices, Organic, Pure, Bold, Natural, Authentic, Sustainable',
+    'description' => 'Coorg Natural - Bringing You All-Natural Products from the Heart of Coorg',
+    'login_index' => 'Coorg Natural Admin Login',
     'email'       => 'Email',
     'password'    => 'Password',
+
 ];

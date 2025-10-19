@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -1215,16 +1215,16 @@ if (! function_exists('innoshop_version')) {
 
 if (! function_exists('innoshop_brand_link')) {
     /**
-     * Get innoshop brand link
+     * Get CodeNish brand link
      *
      * @return string
      */
     function innoshop_brand_link(): string
     {
         if (is_admin()) {
-            $default = '<a href="https://www.innoshop.com" class="ms-2" target="_blank">InnoShop</a>';
+            $default = '<a href="https://www.codenish.com" class="ms-2" target="_blank">CodeNish Technolog Pvt Ltd</a>';
         } else {
-            $default = 'Powered By <a href="https://www.innoshop.com" class="ms-2" target="_blank">InnoShop</a>';
+            $default = 'Powered By <a href="https://www.codenish.com" class="ms-2" target="_blank">CodeNish Technology Pvt Ltd</a>';
         }
 
         return fire_hook_filter('innoshop.brand.link.display', $default);

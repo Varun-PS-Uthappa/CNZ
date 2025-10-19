@@ -1,51 +1,55 @@
 <pre>
-Copyright (c) Since 2024 InnoShop.
+ Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
 
-本系统开源免费可以商用, 开源协议基于开放软件许可证第3.0版（OSL-3.0）https://opensource.org/license/osl-3-0, 使用本系统须知:
-1) 必须保留根目录开源协议文件 LICENSE.txt, 且不得更改。
-2) 必须保留原有代码中的注释版权信息, 且不得更改。
-3) 必须保留系统内置的官方插件市场，不得去除、隐藏或更改。
-4) 如果对于以上三点确有更改的需求，必须取得官方的单独授权。
 
-本开放软件许可证（以下简称“许可证”）适用于任何原创作品（以下简称“原始作品”），其所有者（以下简称“许可方”）已在原始作品的版权声明旁放置了以下许可声明：
+This system is open source and free for commercial use. The open-source license is based on the Open Software License version 3.0 (OSL-3.0) available at https://opensource.org/license/osl-3-0. Users of this system must adhere to the following conditions:
 
-根据开放软件许可证第3.0版许可
-1) 版权许可授予：版权所有者（许可方）授予你一个全球范围内的、免版税的、非独家的、可再许可的权利，持续版权期限，允许你：
+1) The open-source license file LICENSE.txt in the root directory must be preserved and shall not be altered.
+2) The original copyright notices in the code comments must be retained and shall not be modified.
+3) The built-in official plugin marketplace of the system must be preserved and shall not be removed, concealed, or altered.
+4) In the event of a legitimate need to alter any of the aforementioned three provisions, it is mandatory to obtain individual and explicit authorization from the official body.
 
-a) 复制原始作品，无论是单独的还是作为集合作品的一部分；
-b) 翻译、改编、修改原始作品，创造衍生作品；
-c) 向公众分发或传播原始作品和衍生作品，但分发或传播的作品必须也遵循这个开放软件许可证；
-d) 公开表演原始作品；
-e) 公开展示原始作品。
+Open Software License v. 3.0 (OSL-3.0)
 
-2) 专利许可授予：许可方授予你一个全球范围内的、免版税的、非独家的、可再许可的权利，在专利有效期内，根据许可方拥有或控制的专利权，制造、使用、销售、提供销售、让人制造和进口原始作品和衍生作品。
+This Open Software License (the "License") applies to any original work of authorship (the "Original Work") whose owner (the "Licensor") has placed the following licensing notice adjacent to the copyright notice for the Original Work:
 
-3) 源代码许可授予："源代码"指修改原始作品的首选形式，以及所有描述如何修改原始作品的文档。许可方同意在分发原始作品的同时提供源代码的机器可读副本。许可方有权通过在一个信息库中放置源代码的机器可读副本来满足此义务，该信息库应合理地允许你以低廉且方便的方式访问，只要许可方继续分发原始作品。
+Licensed under the Open Software License version 3.0
 
-4) 许可授予的排除：未经许可方明确事先许可，不得使用许可方或原始作品的任何贡献者的名字、商标或服务标记来认可或推广从原始作品中派生的产品。除本许可证明确陈述的内容外，本许可证不授予任何许可方的商标、版权、专利、商业秘密或任何其他知识产权的许可。没有授予制造、使用、销售、提供销售、让人制造或进口任何专利权利的许可，除了第2节中定义的许可权利。即使原始作品中包含了许可方的商标，也没有授予这些商标的许可。本许可证中的任何内容都不应被解释为禁止许可方根据与本许可证不同的条款许可其有权许可的任何原始作品。
+1) Grant of Copyright License. Licensor grants You a worldwide, royalty-free, non-exclusive, sublicensable license, for the duration of the copyright, to do the following:
+a) to reproduce the Original Work in copies, either alone or as part of a collective work;
+b) to translate, adapt, alter, transform, modify, or arrange the Original Work, thereby creating derivative works ("Derivative Works") based upon the Original Work;
+c) to distribute or communicate copies of the Original Work and Derivative Works to the public, with the proviso that copies of Original Work or Derivative Works that You distribute or communicate shall be licensed under this Open Software License;
+d) to perform the Original Work publicly; and
+e) to display the Original Work publicly.
 
-5) 外部部署："外部部署"指以任何方式使用、分发或传播原始作品或衍生作品，使除了你之外的任何人都可以使用这些作品，无论是将这些作品分发给这些人还是作为通过网络使用的应用提供。作为本许可证授予的明确条件，你必须将你对原始作品或衍生作品的任何外部部署视为第1(c)节下的分发。
+2) Grant of Patent License. Licensor grants You a worldwide, royalty-free, non-exclusive, sublicensable license, under patent claims owned or controlled by the Licensor that are embodied in the Original Work as furnished by the Licensor, for the duration of the patents, to make, use, sell, offer for sale, have made, and import the Original Work and Derivative Works.
 
-6) 署名权：你必须在你所创建的任何衍生作品的源代码中保留原始作品源代码中的所有版权、专利或商标通知，以及任何许可通知和任何被标识为"署名通知"的描述性文本。你必须使你所创建的任何衍生作品的源代码携带一个突出的署名通知，合理地告知接收者你对原始作品进行了修改。
+3) Grant of Source Code License. The term "Source Code" means the preferred form of the Original Work for making modifications to it and all available documentation describing how to modify the Original Work. Licensor agrees to provide a machine-readable copy of the Source Code of the Original Work along with each copy of the Original Work that Licensor distributes. Licensor reserves the right to satisfy this obligation by placing a machine-readable copy of the Source Code in an information repository reasonably calculated to permit inexpensive and convenient access by You for as long as Licensor continues to distribute the Original Work.
 
-7) 出处保证和保证免责声明：许可方保证对原始作品的版权和本许可证中授予的专利权由许可方拥有或根据本许可证的条款转许可给你，并得到那些版权和专利权的贡献者的许可。除前一句明确陈述的内容外，原始作品是按照"现状"并在本许可证下提供的，没有任何明示或暗示的保证，包括但不限于非侵权、适销性或适用于特定目的的保证。原始作品的质量的全部风险由你承担。这个保证免责声明是本许可证的一个重要部分。除非在本免责声明下，否则本许可证不会授予对原始作品的任何许可。
+4) Exclusions From License Grant. Neither the names of Licensor, nor the names of any contributors to the Original Work, nor any of their trademarks or service marks, may be used to endorse or promote products derived from this Original Work without express prior permission of the Licensor. Except as expressly stated herein, nothing in this License grants any license to Licensor's trademarks, copyrights, patents, trade secrets or any other intellectual property. No patent license is granted to make, use, sell, offer for sale, have made, or import embodiments of any patent claims other than the licensed claims defined in Section 2. No license is granted to the trademarks of Licensor even if such marks are included in the Original Work. Nothing in this License shall be interpreted to prohibit Licensor from licensing under terms different from this License any Original Work that Licensor otherwise would have a right to license.
 
-8) 责任限制：在任何情况下，无论在侵权（包括疏忽）、合同或其他情况下，许可方不对任何人因本许可证或使用原始作品而产生的任何间接、特殊、附带或后果性损害负责，包括但不限于因商誉损失、工作停止、计算机故障或故障或所有其他商业损害或损失而产生的损害。如果适用法律禁止此类责任限制，则此责任限制不适用。
+5) External Deployment. The term "External Deployment" means the use, distribution, or communication of the Original Work or Derivative Works in any way such that the Original Work or Derivative Works may be used by anyone other than You, whether those works are distributed or communicated to those persons or made available as an application intended for use over a network. As an express condition for the grants of license hereunder, You must treat any External Deployment by You of the Original Work or a Derivative Work as a distribution under section 1(c).
 
-9) 接受和终止：如果你在任何时候明确同意本许可证，那么这种同意表明你对本许可证及其所有条款和条件的明确和不可撤销的接受。如果你分发或传播原始作品或衍生作品的副本，你必须在情况下合理努力以获得接收者对本许可证条款的明确同意。本许可证限制你对第1节中列出的活动的权利，包括你基于原始作品创建衍生作品的权利，不遵守这些条款和条件是受版权法和国际条约禁止的。本许可证无意影响版权例外和限制（包括"合理使用"或"合理交易"）。如果你未能遵守第1(c)节的条件，本许可证将立即终止，你将不再能够行使本许可证授予给你的任何权利。
+6) Attribution Rights. You must retain, in the Source Code of any Derivative Works that You create, all copyright, patent, or trademark notices from the Source Code of the Original Work, as well as any notices of licensing and any descriptive text identified therein as an "Attribution Notice." You must cause the Source Code for any Derivative Works that You create to carry a prominent Attribution Notice reasonably calculated to inform recipients that You have modified the Original Work.
 
-10) 专利诉讼终止：如果你开始针对许可方或任何许可方提起诉讼，包括交叉索赔或反诉，声称原始作品侵犯了专利，本许可证将自动终止，你将不再能够行使本许可证授予给你的任何权利。如果你提起诉讼声称原始作品与其他软件或硬件的组合侵犯了专利，此终止条款将不适用。
+7) Warranty of Provenance and Disclaimer of Warranty. Licensor warrants that the copyright in and to the Original Work and the patent rights granted herein by Licensor are owned by the Licensor or are sublicensed to You under the terms of this License with the permission of the contributor(s) of those copyrights and patent rights. Except as expressly stated in the immediately preceding sentence, the Original Work is provided under this License on an "AS IS" BASIS and WITHOUT WARRANTY, either express or implied, including, without limitation, the warranties of non-infringement, merchantability or fitness for a particular purpose. THE ENTIRE RISK AS TO THE QUALITY OF THE ORIGINAL WORK IS WITH YOU. This DISCLAIMER OF WARRANTY constitutes an essential part of this License. No license to the Original Work is granted by this License except under this disclaimer.
 
-11) 管辖权、地点和适用法律：与本许可证相关的任何诉讼或诉讼只能由许可方居住或主要业务所在的司法管辖区的法院提起，并适用该司法管辖区的法律，排除其法律冲突条款。明确排除适用联合国国际货物销售合同公约。本许可证终止后或超出本许可证范围的原始作品的任何使用，将受到相应司法管辖区的版权或专利法律的要求和处罚。本节将在本许可证终止后继续有效。
+8) Limitation of Liability. Under no circumstances and under no legal theory, whether in tort (including negligence), contract, or otherwise, shall the Licensor be liable to anyone for any indirect, special, incidental, or consequential damages of any character arising as a result of this License or the use of the Original Work including, without limitation, damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses. This limitation of liability shall not apply to the extent applicable law prohibits such limitation.
 
-12) 律师费：在任何执行本许可证条款或寻求与此相关的损害赔偿的诉讼中，胜诉方有权收回其成本和费用，包括但不限于合理的律师费和与此类诉讼（包括任何上诉）相关的成本。本节将在本许可证终止后继续有效。
+9) Acceptance and Termination. If, at any time, You expressly assented to this License, that assent indicates your clear and irrevocable acceptance of this License and all of its terms and conditions. If You distribute or communicate copies of the Original Work or a Derivative Work, You must make a reasonable effort under the circumstances to obtain the express assent of recipients to the terms of this License. This License conditions your rights to undertake the activities listed in Section 1, including your right to create Derivative Works based upon the Original Work, and doing so without honoring these terms and conditions is prohibited by copyright law and international treaty. Nothing in this License is intended to affect copyright exceptions and limitations (including "fair use" or "fair dealing"). This License shall terminate immediately and You may no longer exercise any of the rights granted to You by this License upon your failure to honor the conditions in Section 1(c).
 
-13) 其他：如果本许可证的任何条款被认定为不可执行，则该条款应仅在必要的范围内进行修改以使其可执行。
+10) Termination for Patent Action. This License shall terminate automatically and You may no longer exercise any of the rights granted to You by this License as of the date You commence an action, including a cross-claim or counterclaim, against Licensor or any licensee alleging that the Original Work infringes a patent. This termination provision shall not apply for an action alleging patent infringement by combinations of the Original Work with other software or hardware.
 
-14) "你"在本许可证中的定义："你"在本许可证中，无论是大写还是小写，指行使本许可证下的权利并遵守本许可证所有条款的个人或法人实体。对于法人实体，"你"包括任何控制、被控制或与你共同控制的实体。就本定义而言，"控制"指（i）无论是通过合同还是其他方式，直接或间接地引起该实体的指导或管理的权力，或（ii）拥有该实体50%或更多的流通股，或（iii）该实体的实益拥有。
+11) Jurisdiction, Venue and Governing Law. Any action or suit relating to this License may be brought only in the courts of a jurisdiction wherein the Licensor resides or in which Licensor conducts its primary business, and under the laws of that jurisdiction excluding its conflict-of-law provisions. The application of the United Nations Convention on Contracts for the International Sale of Goods is expressly excluded. Any use of the Original Work outside the scope of this License or after its termination shall be subject to the requirements and penalties of copyright or patent law in the appropriate jurisdiction. This section shall survive the termination of this License.
 
-15) 使用权：你可以在本许可证或法律未限制或条件限制的所有方式中使用原始作品，许可方承诺不干预或负责你使用原始作品。
+12) Attorneys' Fees. In any action to enforce the terms of this License or seeking damages relating thereto, the prevailing party shall be entitled to recover its costs and expenses, including, without limitation, reasonable attorneys' fees and costs incurred in connection with such action, including any appeal of such action. This section shall survive the termination of this License.
 
-16) 本许可证的修改：本许可证版权所有 © 2005 Lawrence Rosen。允许在未经修改的情况下复制、分发或传播本许可证。本许可证中没有任何内容允许你修改本许可证作为原始作品或衍生作品的应用。然而，你可以修改本许可证的文本，并复制、分发或传播你的修改版本（"修改后的许可证"），并将其应用于其他原始作品的创作，但须符合以下条件：（i）你不得以任何方式表明你的修改后的许可证是"开放软件许可证"或"OSL"，你不得在你的修改后的许可证名称中使用这些名称；（ii）你必须用"根据许可"或你自己不与本许可证中的通知相似的通知替换上述第一段中指定的通知；以及（iii）你不得声称你的原始作品是开源软件，除非你的修改后的许可证已获得开源计划（OSI）的批准，并且你遵守其许可审查和认证过程。
+13) Miscellaneous. If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable.
+
+14) Definition of "You" in This License. "You" throughout this License, whether in upper or lower case, means an individual or a legal entity exercising rights under, and complying with all of the terms of, this License. For legal entities, "You" includes any entity that controls, is controlled by, or is under common control with you. For purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+
+15) Right to Use. You may use the Original Work in all ways not otherwise restricted or conditioned by this License or by law, and Licensor promises not to interfere with or be responsible for such uses by You.
+
+16) Modification of This License. This License is Copyright © 2005 Lawrence Rosen. Permission is granted to copy, distribute, or communicate this License without modification. Nothing in this License permits You to modify this License as applied to the Original Work or to Derivative Works. However, You may modify the text of this License and copy, distribute or communicate your modified version (the "Modified License") and apply it to other original works of authorship subject to the following conditions: (i) You may not indicate in any way that your Modified License is the "Open Software License" or "OSL" and you may not use those names in the name of your Modified License; (ii) You must replace the notice specified in the first paragraph above with the notice "Licensed under < insert your license name here >" or with a notice of your own that is not confusingly similar to the notice in this License; and (iii) You may not claim that your original works are open source software unless your Modified License has been approved by Open Source Initiative (OSI) and You comply with its license review and certification process.
 
 </pre>

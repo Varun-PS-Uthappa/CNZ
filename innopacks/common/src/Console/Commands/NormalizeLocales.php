@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -19,7 +19,7 @@ use InnoShop\Common\Models\Setting;
 /**
  * Locale normalization command
  *
- * This command requires InnoShop version >= 0.4.0
+ * This command requires CdeNish version >= 0.4.0
  */
 class NormalizeLocales extends Command
 {
@@ -57,7 +57,7 @@ class NormalizeLocales extends Command
         // Check if system version is greater than or equal to 0.4.0
         $currentVersion = config('innoshop.version');
         if (version_compare($currentVersion, '0.4.0', '<')) {
-            $this->error('This command requires InnoShop version 0.4.0 or higher.');
+            $this->error('This command requires CodeNish version 0.4.0 or higher.');
             $this->error('Current version: '.$currentVersion);
 
             return;

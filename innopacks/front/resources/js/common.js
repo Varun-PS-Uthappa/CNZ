@@ -1,5 +1,5 @@
 export default {
-  // 通过正则表达式匹配url中的参数，如果匹配到了，就替换掉原来的参数，如果没有匹配到，就添加参数
+  // Match the parameters in the URL through regular expressions. If a match is found, replace the original parameters. If no match is found, add parameters.
   updateQueryStringParameter(uri, key, value) {
     var re = new RegExp("([?&])" + key + "=.*?(&|$)", "i");
     var separator = uri.indexOf('?') !== -1 ? "&" : "?";
@@ -10,14 +10,14 @@ export default {
     }
   },
 
-  // 通过正则表达式匹配url中的参数，如果匹配到了，就删除掉原来的参数
+  // Match the parameters in the URL through regular expressions. If a match is found, delete the original parameters.
   removeURLParameters(url, ...parameters) {
     const parsed = new URL(url);
     parameters.forEach(e => parsed.searchParams.delete(e))
     return parsed.toString()
   },
 
-  // 获取url中的参数, url 传入的url，name 要获取的参数名
+  // Get the parameters in the url, url is the url passed in, name is the parameter name to be obtained
   getQueryString(name, url = window.location.href) {
     var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
     var r = url.split('?')[1] ? url.split('?')[1].match(reg) : null;
@@ -153,7 +153,7 @@ export default {
     }, 5000);
   },
 
-  // bootstrap 表单验证, js 验证
+  // bootstrap form validation, js validation
   validateAndSubmitForm(form, callback) {
     $(document).on('click', `${form} .form-submit`, function(event) {
       if ($(form)[0].checkValidity() === false) {

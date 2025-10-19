@@ -2,26 +2,26 @@
 <template id="module-editor-four-image-template">
   <div class="four-image-editor">
     <div class="top-spacing"></div>
-    
+
     {{-- 模块宽度设置 --}}
     <div class="editor-section">
       <div class="section-title">模块宽度</div>
       <div class="section-content">
         <div class="segmented-buttons">
-          <div 
-            :class="['segmented-btn', { active: form.width === 'narrow' }]" 
+          <div
+            :class="['segmented-btn', { active: form.width === 'narrow' }]"
             @click="form.width = 'narrow'"
           >
             窄屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: form.width === 'wide' }]" 
+          <div
+            :class="['segmented-btn', { active: form.width === 'wide' }]"
             @click="form.width = 'wide'"
           >
             宽屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: form.width === 'full' }]" 
+          <div
+            :class="['segmented-btn', { active: form.width === 'full' }]"
             @click="form.width = 'full'"
           >
             全屏
@@ -67,7 +67,7 @@
                 <span class="image-label">图片 @{{ index + 1 }}</span>
               </div>
               <div class="image-actions">
-                <el-tooltip effect="dark" content="删除" placement="left">
+                <el-tooltip effect="dark" content="delete" placement="left">
                   <div class="remove-btn" @click.stop="removeImage(index)">
                     <i class="el-icon-delete"></i>
                   </div>
@@ -161,7 +161,7 @@
         if (this.debounceTimer) {
           clearTimeout(this.debounceTimer);
         }
-        
+
         // 设置新的定时器
         this.debounceTimer = setTimeout(() => {
           this.$emit('on-changed', this.form);

@@ -36,8 +36,8 @@ document.querySelectorAll('.code-editor').forEach(function (editor) {
     // indentUnit: 4,
     indentWithTabs: true,
     theme: 'monokai',
-    foldGutter: true, // 启用折叠功能
-    gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"], // 设置折叠功能图标的位置
+    foldGutter: true, // Enable code folding feature
+    gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"], // Set the position of folding icons
     extraKeys: {
       "Ctrl-/": "toggleComment",
       "Cmd-/": "toggleComment",
@@ -48,7 +48,8 @@ document.querySelectorAll('.code-editor').forEach(function (editor) {
   // codemirror.setValue("");
   codemirror.setSize('100%', '500px');
 
-  // 如果 在 tab中的隐藏元素中，单切换到显示时，编辑器无法正常显示，需要重新渲染
+  // If the editor is inside a hidden tab, it won’t display correctly when the tab is shown.
+// We need to refresh the editor when switching tabs.
   $('.code-tabs .nav-item').on('click', function () {
     codemirror.refresh();
   });

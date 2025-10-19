@@ -2,14 +2,14 @@
      tabindex="3">
   <div class="row">
     <div class="col-12 col-md-6" id="product-category">
-      {{-- 分类选择 --}}
+      {{-- Category selection --}}
       <x-panel::form.row title="{{ __('panel/product.category') }}">
         <div class="category-select">
           <el-cascader
             :options="source.categories"
             size="medium"
             ref="refCascader"
-            placeholder="请选择/搜索分类"
+            placeholder="Please select/search category"
             :props="{ label: 'label', value: 'value', children: 'children', checkStrictly: true}"
             @change="categoriesChange"
             filterable
@@ -20,14 +20,14 @@
 
           <div class="category-data" v-if="categoryFormat.length">
             <div class="d-flex flex-wrap gap-2 mt-2">
-              <span v-for="item, index in categoryFormat" :key="index" 
-                    class="badge bg-light text-dark border d-flex align-items-center px-2 py-1" 
+              <span v-for="item, index in categoryFormat" :key="index"
+                    class="badge bg-light text-dark border d-flex align-items-center px-2 py-1"
                     style="font-size: 0.875rem; border-radius: 6px; font-weight: normal;">
                 <span class="me-2">@{{ item.fullPath }}</span>
-                <i class="bi bi-x cursor-pointer" 
-                   @click="removeCategory(index)" 
+                <i class="bi bi-x cursor-pointer"
+                   @click="removeCategory(index)"
                    style="font-size: 0.75rem; opacity: 0.7;"
-                   @mouseover="$event.target.style.opacity='1'" 
+                   @mouseover="$event.target.style.opacity='1'"
                    @mouseout="$event.target.style.opacity='0.7'"></i>
                 <input type="hidden" name="categories[]" :value="item.value">
               </span>
@@ -103,7 +103,7 @@
       console.log('Categories data structure:', JSON.stringify(this.source.categories, null, 2));
       console.log('Vue version:', Vue.version);
       console.log('Element Plus available:', typeof ElCascader !== 'undefined');
-      // 检查组件是否已渲染
+      // Check if a component has been rendered
       this.$nextTick(() => {
         console.log('Cascader component:', this.$refs.refCascader);
       });
@@ -111,13 +111,13 @@
 
 
     computed: {
-      // 格式化已选分类显示
+      // Format the selected category display
       categoryFormat() {
         const categories = JSON.parse(JSON.stringify(this.source.categories));
         const categoryIds = this.form.categories;
         const categoryFormat = [];
 
-        // 递归查找分类并构建完整路径
+        // Recursively search for categories and build the full path
         const findCategoryWithPath = (cats, id, parentPath = []) => {
           for (let cat of cats) {
             const currentPath = [...parentPath, cat.label];
@@ -148,14 +148,14 @@
     },
 
     methods: {
-      // 分类选择变化处理
+      // Category selection change processing
       categoriesChange(e) {
         console.log('Category changed:', e);
         const last = e[e.length - 1];
 
-        // 检查是否已经选择过该分类
+        // Check if the category has been selected
         if (last && this.form.categories.includes(last)) {
-          this.$message.warning('该分类已经选择过了');
+          this.$message.warning('This category has already been selected');
           return;
         }
 
@@ -164,7 +164,7 @@
         }
       },
 
-      // 移除分类
+      // Remove Category
       removeCategory(index) {
         this.form.categories.splice(index, 1);
       },

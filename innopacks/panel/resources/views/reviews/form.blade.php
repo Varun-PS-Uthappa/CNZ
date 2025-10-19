@@ -24,7 +24,7 @@
               <span class="text-danger">*</span>
             </label>
             <input type="text" id="product-autocomplete"
-                   value="{{ old('product_name', isset($review->product) ? $review->product->translation->name : '') }}" 
+                   value="{{ old('product_name', isset($review->product) ? $review->product->translation->name : '') }}"
                    placeholder="{{ __('panel/review.product') }}"
                    class="form-control"
                    required>
@@ -41,7 +41,7 @@
               <span class="text-danger">*</span>
             </label>
             <input type="text" id="customer-autocomplete"
-                   value="{{ old('customer_name', isset($review->customer) ? $review->customer->name : '') }}" 
+                   value="{{ old('customer_name', isset($review->customer) ? $review->customer->name : '') }}"
                    placeholder="{{ __('panel/review.customer') }}"
                    class="form-control"
                    required>
@@ -63,7 +63,7 @@
         <div class="d-flex gap-3">
           @for($i = 1; $i <= 5; $i++)
             <div class="form-check">
-              <input class="form-check-input" type="radio" name="rating" id="rating{{ $i }}" 
+              <input class="form-check-input" type="radio" name="rating" id="rating{{ $i }}"
                      value="{{ $i }}" {{ old('rating', $review->rating) == $i ? 'checked' : '' }} required>
               <label class="form-check-label" for="rating{{ $i }}">
                 {{ $i }}
@@ -76,17 +76,17 @@
         </div>
       </div>
 
-      <x-common-form-textarea 
-        title="{{ __('panel/review.review_content') }}" 
-        name="content" 
+      <x-common-form-textarea
+        title="{{ __('panel/review.review_content') }}"
+        name="content"
         class="tinymce"
         :value="old('content', $review->content)"
-        required 
+        required
       />
 
-      <x-common-form-switch-radio 
-        title="{{ __('panel/common.whether_enable') }}" 
-        name="active" 
+      <x-common-form-switch-radio
+        title="{{ __('panel/common.whether_enable') }}"
+        name="active"
         :value="old('active', $review->active ?? true)"
       />
 
@@ -109,7 +109,7 @@
               return {label: item['name'], value: item['id']};
             }));
           }).catch((error) => {
-            console.error('请求出错:', error);
+            console.error('Request error::', error);
           });
       },
       'select': function (item) {
@@ -129,7 +129,7 @@
               return {label: item['name'], value: item['id']};
             }));
           }).catch((error) => {
-            console.error('请求出错:', error);
+            console.error('Request error::', error);
           });
       },
       'select': function (item) {

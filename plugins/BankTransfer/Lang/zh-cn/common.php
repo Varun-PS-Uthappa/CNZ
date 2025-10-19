@@ -20,3 +20,4 @@ return [
     'payment_method' => '支付方式',
     'bank_transfer'  => '银行转帐',
 ];
+

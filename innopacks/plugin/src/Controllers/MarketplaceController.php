@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -57,7 +57,7 @@ class MarketplaceController
             $type = $request->get('type', 'plugin');
             MarketplaceService::getInstance()->download($slug, $type);
 
-            return json_success('下载成功, 请去插件或主题列表安装使用');
+            return json_success('Download successful, please go to the plugin or theme list to install and use');
         } catch (\Exception $e) {
             return json_fail($e->getMessage());
         }

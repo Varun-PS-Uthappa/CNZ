@@ -1,6 +1,6 @@
 $(function () {
   // header-box
-  // 页面向下滚动时，给header-box添加 active
+// When the page scrolls down, add active to header-box
   const headerContentHeight = $('.header-box').outerHeight(true);
 
   $(window).scroll(function () {

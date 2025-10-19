@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -16,7 +16,7 @@ return [
     'completed'              => 'Completed',
     'config'                 => 'Configuration',
     'configuration'          => 'Configuration',
-    'congratulations'        => 'Congratulations, the installation of InnoShop is successful!',
+    'congratulations'        => 'Congratulations, the installation of Coorrg Natural is successful!',
     'current'                => 'Current',
     'db_account'             => 'Database Account',
     'db_config'              => 'Database Configuration',
@@ -45,7 +45,7 @@ return [
     'invalid_version'        => 'Invalid version, must be 5.7+',
     'license'                => 'License',
     'next_step'              => 'Next',
-    'open_source'            => 'InnoShop Open Source License',
+    'open_source'            => 'Coorg Natural Open Source License',
     'param_config'           => 'Parameter Configuration',
     'perm_detection'         => 'Permission Detection',
     'php_version'            => 'PHP Version',

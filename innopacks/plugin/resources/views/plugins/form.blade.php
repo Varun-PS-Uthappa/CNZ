@@ -36,7 +36,7 @@
         </div>
       </div>
     </div>
-    
+
     <ul class="nav nav-tabs mt-4" role="tablist">
       <li class="nav-item">
         <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#config-tab" role="tab">
@@ -52,9 +52,9 @@
       @endif
     </ul>
 
-    <!-- 选项卡内容 -->
+    <!-- Tab Content -->
     <div class="tab-content mt-3">
-      <!-- 配置选项卡 -->
+      <!-- Tab Configuration -->
       <div class="tab-pane fade show active" id="config-tab" role="tabpanel">
         <form class="needs-validation" id="app-form" novalidate action="{{ panel_route('plugins.update', [$plugin->getCode()]) }}" method="POST">
           @csrf
@@ -67,7 +67,7 @@
         </form>
       </div>
 
-      <!-- 说明文档选项卡 -->
+      <!-- Documentation tab -->
       @if($plugin->getReadmeHtml())
       <div class="tab-pane fade" id="readme-tab" role="tabpanel">
         <div class="markdown-body">

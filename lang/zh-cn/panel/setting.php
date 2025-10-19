@@ -120,7 +120,7 @@ return [
     'password_reset'                    => '找回密码',
     'placeholder'                       => '缺省图',
     'please_select_country'             => '请选择国家',
-    'please_select_province'            => '请选择省份',
+    'please_select_province'            => 'Please select a province',
     'products'                          => '产品列表',
     'qianwen_api_key'                   => '千问 API 密钥',
     'qianwen_description'               => '通义千问是阿里巴巴达摩院推出的大语言模型，支持多种应用场景。',

@@ -24,19 +24,20 @@ class OrdersBatchExport implements FromCollection, WithHeadings, WithMapping
     public function headings(): array
     {
         return [
-            '订单号',
-            '下单时间',
-            '客户名称',
-            '业务员',
-            '订单状态',
-            '总金额',
-            '支付方式',
-            '配送方式',
-            '收货人',
-            '收货电话',
-            '收货地址',
-            '备注',
+            'Order Number',
+            'Order Time',
+            'Customer Name',
+            'Salesperson',
+            'Order Status',
+            'Total Amount',
+            'Payment Method',
+            'Delivery Method',
+            'Recipient',
+            'Recipient Phone',
+            'Shipping Address',
+            'Remarks',
         ];
+
     }
 
     public function map($order): array

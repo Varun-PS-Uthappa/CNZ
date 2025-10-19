@@ -4,18 +4,18 @@
     @foreach($product->bundles ?? [] as $i => $bundle)
       <div class="bundle-item d-flex align-items-center mb-2">
         <div class="input-group flex-grow-1">
-          <input type="text" class="form-control sku-autocomplete" 
-                   name="bundles[{{ $i }}][sku_code_text]" 
-                   value="{{ old("bundles.{$i}.sku_code_text", $bundle->sku->full_name ?? '') }}" 
-                   placeholder="{{ __('panel/product.bundle_sku_placeholder') }}" 
+          <input type="text" class="form-control sku-autocomplete"
+                   name="bundles[{{ $i }}][sku_code_text]"
+                   value="{{ old("bundles.{$i}.sku_code_text", $bundle->sku->full_name ?? '') }}"
+                   placeholder="{{ __('panel/product.bundle_sku_placeholder') }}"
                    autocomplete="off" required>
-          <input type="hidden" 
-                   name="bundles[{{ $i }}][sku_id]" 
+          <input type="hidden"
+                   name="bundles[{{ $i }}][sku_id]"
                    value="{{ old("bundles.{$i}.sku_id", $bundle->sku_id) }}">
         </div>
-        <input type="number" class="form-control mx-2" 
-                 name="bundles[{{ $i }}][quantity]" 
-                 value="{{ old("bundles.{$i}.quantity", $bundle->quantity) }}" 
+        <input type="number" class="form-control mx-2"
+                 name="bundles[{{ $i }}][quantity]"
+                 value="{{ old("bundles.{$i}.quantity", $bundle->quantity) }}"
                  min="1" required style="width:100px;">
         <button type="button" class="btn btn-danger btn-sm remove-bundle-item">{{ __('panel/common.delete') }}</button>
       </div>
@@ -50,16 +50,16 @@ $(function () {
       minLength: 1
     });
   }
-  // 初始化已有
+  // Initialize existing
   initSkuAutocomplete();
-  // 动态添加后初始化
+  // Initialize after dynamic addition
   $(document).on('focus', '.sku-autocomplete', function() {
     if (!$(this).data('ui-autocomplete')) {
       initSkuAutocomplete();
     }
   });
 
-  // 动态添加组合明细
+  // Dynamically add combination details
   $('#add-bundle-item').on('click', function() {
     const index = $('.bundle-item').length;
     const html = `
@@ -73,13 +73,13 @@ $(function () {
       </div>
     `;
     $('.bundle-items-list').append(html);
-    // 新增后初始化自动完成
+    // Initialization is automatically completed after adding
     initSkuAutocomplete();
   });
-  // 删除明细
+  // Delete details
   $(document).on('click', '.remove-bundle-item', function() {
     $(this).closest('.bundle-item').remove();
   });
 });
 </script>
-@endpush 
+@endpush

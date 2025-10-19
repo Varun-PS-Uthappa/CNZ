@@ -14,8 +14,8 @@ function showBundleDetails(itemId, reference) {
         <td class="py-3">
           <div class="d-flex align-items-center">
             <div class="product-image me-3" style="width: 50px; height: 50px;">
-              <img src="${bundleItem.image || '/images/placeholder.png'}" 
-                   class="img-fluid rounded border" 
+              <img src="${bundleItem.image || '/images/placeholder.png'}"
+                   class="img-fluid rounded border"
                    style="width: 50px; height: 50px; object-fit: cover;"
                    alt="${bundleItem.product_name}">
             </div>
@@ -35,8 +35,8 @@ function showBundleDetails(itemId, reference) {
     tbody.innerHTML += row;
   });
 
-  // 显示模态框
+  // Show modal
   const modal = new bootstrap.Modal(document.getElementById('bundleDetailsModal'));
   modal.show();
 }
-</script> 
+</script>

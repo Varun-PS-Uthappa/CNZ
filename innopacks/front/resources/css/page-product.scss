@@ -92,7 +92,7 @@ body.page-product {
               border-radius: 4px;
               transition: all 0.3s ease;
               cursor: pointer;
-              
+
               img {
                 border: 1px solid #eee;
                 border-radius: 2px;
@@ -103,12 +103,12 @@ body.page-product {
             @media (min-width: 992px) {
               width: 100px;
               height: 100px;
-              
+
               .thumbnail-item {
                 &:hover {
                   border-color: $primary;
                 }
-                
+
                 &.active {
                   border-color: $primary;
                   background-color: rgba($primary, 0.1);
@@ -156,31 +156,31 @@ body.page-product {
 
       .main-product-img {
         cursor: pointer;
-        
+
         @media (max-width: 991px) {
           margin-top: 15px;
         }
       }
-      
-      // 手机版slideshow样式
+
+      // Mobile version slideshow style
       .mobile-product-slideshow {
         .swiper {
           .swiper-slide {
             display: flex;
             align-items: center;
             justify-content: center;
-            
+
             .video-play-overlay {
               cursor: pointer;
               transition: transform 0.3s ease;
-              
+
               &:hover {
                 transform: scale(1.1);
               }
             }
           }
         }
-        
+
         .mobile-product-pagination {
           position: absolute;
           bottom: 15px;
@@ -190,7 +190,7 @@ body.page-product {
           display: flex;
           justify-content: center;
           align-items: center;
-          
+
           .swiper-pagination-bullet {
             width: 8px;
             height: 8px;
@@ -200,7 +200,7 @@ body.page-product {
             margin: 0 4px;
             cursor: pointer;
             transition: all 0.3s ease;
-            
+
             &.swiper-pagination-bullet-active {
               background-color: $primary;
               transform: scale(1.2);
@@ -414,17 +414,17 @@ body.page-product {
     padding: 15px;
     margin: 15px 0;
   }
-  
+
   .bundle-title {
     color: #495057;
     font-weight: 600;
     margin-bottom: 10px;
   }
-  
+
   .bundle-products {
     gap: 10px;
   }
-  
+
   .bundle-product-item {
     background-color: white;
     border: 1px solid #dee2e6;
@@ -432,20 +432,20 @@ body.page-product {
     padding: 8px;
     margin: 2px 0;
   }
-  
+
   .bundle-product-name {
     font-size: 14px;
     font-weight: 500;
     color: #212529;
     line-height: 1.2;
   }
-  
+
   .bundle-separator {
     font-weight: bold;
     color: #6c757d;
     font-size: 18px;
   }
-  
+
   .bundle-total-price {
     color: #dc3545;
     font-size: 16px;

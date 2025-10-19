@@ -1,6 +1,6 @@
-# InnoShop Installer Tests
+# CodeNish Installer Tests
 
-This directory contains test cases for the InnoShop installer.
+This directory contains test cases for the Coorg Natural installer.
 
 ## Directory Structure
 
@@ -108,4 +108,4 @@ php artisan test --filter test_can_install_with_my_sql innopacks/install/tests/I
 ## Language Support
 
 - [English](README.md)
-- [简体中文](README.zh-CN.md) 
+- Simplified Chinese](README.zh-CN.md)

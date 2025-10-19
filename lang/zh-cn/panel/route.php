@@ -237,7 +237,7 @@ return [
     'transactions_store'          => '保存交易',
     'translations_trans_html'     => '翻译HTML',
     'translations_trans_text'     => '翻译文本',
-    'upload_files'                => '上传文件',
+    'upload_files'                => 'Upload files',
     'upload_images'               => '上传图片',
     'weight_classes_active'       => '启用重量单位',
     'weight_classes_create'       => '创建重量单位',

@@ -1,6 +1,6 @@
-// 钱包页面样式
+// Wallet page style
 .page-wallet {
-  // 通用卡片样式
+  // General card style
   .transaction-card-box,
   .withdrawal-card-box,
   .wallet-card-box {
@@ -11,7 +11,7 @@
     margin-bottom: 20px;
   }
 
-  // 通用卡片标题样式
+  // General card title style
   .transaction-card-title,
   .withdrawal-card-title,
   .wallet-card-title {
@@ -28,13 +28,13 @@
     }
   }
 
-  // 通用表格样式
+  // General table style
   .transaction-table-box,
   .withdrawal-table-box,
   .wallet-table-box {
     margin-top: 15px;
 
-    th, 
+    th,
     td {
       padding: 12px 8px;
       font-size: 0.9rem;
@@ -46,7 +46,7 @@
     }
   }
 
-  // 钱包余额展示
+  // Wallet balance display
   .wallet-balance-item,
   .wallet-stats-item {
     text-align: center;
@@ -63,7 +63,7 @@
     }
   }
 
-  // 钱包操作按钮区域
+  // Wallet operation button area
   .wallet-actions {
     .btn {
       &.disabled {
@@ -72,7 +72,7 @@
     }
   }
 
-  // 提现申请页面样式
+  // Withdrawal application page style
   .withdrawal-create-box {
     background: #fff;
     border: 1px solid #e8eef3;
@@ -81,7 +81,7 @@
     margin-bottom: 20px;
   }
 
-    // 钱包余额概览组件
+  // Wallet balance overview component
 .wallet-balance-overview {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   border-radius: 12px;
@@ -151,7 +151,7 @@
   }
 }
 
-// 旧版本兼容样式
+  // Old version compatible style
 .balance-info-box {
   background: #f8f9fa;
   border: 1px solid #e9ecef;
@@ -187,18 +187,18 @@
     margin-top: 20px;
   }
 
-  // 响应式设计
+  // Responsive design
   @media (max-width: 768px) {
     .transaction-card-box,
     .withdrawal-card-box,
     .wallet-card-box {
       padding: 15px;
     }
-    
+
     .transaction-table-box,
     .withdrawal-table-box,
     .wallet-table-box {
-      th, 
+      th,
       td {
         padding: 8px 5px;
         font-size: 0.8rem;
@@ -217,12 +217,12 @@
     .withdrawal-create-box {
       padding: 15px;
     }
-    
+
         .balance-item .value {
     font-size: 1.2rem;
   }
 
-  // 钱包余额概览组件响应式
+    // Wallet balance overview component responsiveness
   .wallet-balance-overview {
     margin-bottom: 20px;
 

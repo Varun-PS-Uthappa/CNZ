@@ -20,7 +20,7 @@
       $tbody.empty();
       products.forEach(product => {
         $tbody.append(`
-          <tr class="product-row" 
+          <tr class="product-row"
               data-id="${product.id}"
               data-name="${product.product_name}"
               data-code="${product.code}"
@@ -48,7 +48,7 @@
         `);
       });
 
-      // 行点击选中/取消
+      // Row click to select/cancel
       $tbody.find('tr').off('click').on('click', function(e) {
         if (!$(e.target).is('input[type=checkbox]')) {
           const $checkbox = $(this).find('input[type=checkbox]');
@@ -56,7 +56,7 @@
         }
       });
 
-      // 选中高亮
+      // Select Highlight
       $tbody.find('input[type=checkbox]').on('change', function() {
         const $tr = $(this).closest('tr');
         if ($(this).prop('checked')) {
@@ -73,10 +73,10 @@
       });
     }
     function syncFakeScrollbar() {
-      // 设置假滚动条宽度与表格一致
+      // Set the fake scroll bar width to match the table
       $('#fake-scrollbar-inner').width($('#productTable').outerWidth());
 
-      // 同步滚动
+      // Synchronous scrolling
       $('.table-fake-scrollbar').on('scroll', function() {
         $('.table-inner-scroll').scrollLeft($(this).scrollLeft());
       });
@@ -86,7 +86,7 @@
     }
     $(function() {
       $('#searchBtn').on('click', searchProducts);
-      
+
       $('#confirmBtn').on('click', function() {
         const selectedProducts = [];
         $('#productTable tbody input[name=product]:checked').each(function() {
@@ -107,7 +107,7 @@
           });
         });
         if (selectedProducts.length === 0) {
-          layer.msg('{{ __('panel/product.select_product') }}', {icon: 2}); 
+          layer.msg('{{ __('panel/product.select_product') }}', {icon: 2});
           return;
         }
         if (window.parent && window.parent.productSelectorCallback) {
@@ -124,9 +124,9 @@
   </script>
   @stack('header')
   <style>
-    /* 用Bootstrap类名替代大部分自定义样式，仅保留必要的微调 */
+    /* Replace most custom styles with Bootstrap class names, leaving only necessary tweaks */
     .product-list-container {
-      
+
       overflow-y: auto;
       margin-bottom: 0;
     }
@@ -191,16 +191,16 @@
 
   <div class="p-4" style="overflow-y: auto;">
     <div class="card mb-3">
-  
+
     <div class="card-body">
       <div class="input-group mb-3">
-        <input type="text" id="searchInput" class="form-control" placeholder="{{ __('panel/product.search_placeholder') }}">   
-        <button class="btn btn-primary" id="searchBtn">{{ __('panel/common.search') }} </button> 
+        <input type="text" id="searchInput" class="form-control" placeholder="{{ __('panel/product.search_placeholder') }}">
+        <button class="btn btn-primary" id="searchBtn">{{ __('panel/common.search') }} </button>
       </div>
       <div class="table-responsive product-list-container" style="max-height:500px;overflow-y:auto;">
         <table class="table table-hover align-middle mb-0" id="productTable">
           <tbody>
-            <!-- JS 动态插入 -->
+            <!-- JS Dynamic Insertion -->
           </tbody>
         </table>
       </div>

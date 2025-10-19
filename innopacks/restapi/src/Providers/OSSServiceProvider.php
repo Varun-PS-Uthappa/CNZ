@@ -9,7 +9,7 @@ class OSSServiceProvider extends ServiceProvider
 {
     public function register()
     {
-        // 注册配置文件
+        //Register configuration file
         $this->mergeConfigFrom(
             __DIR__.'/../../config/filesystems.php',
             'filesystems'
@@ -36,7 +36,7 @@ class OSSServiceProvider extends ServiceProvider
 
     public function boot()
     {
-        // 发布配置文件
+        // Publish configuration file
         $this->publishes([
             __DIR__.'/../../config/filesystems.php' => config_path('filesystems.php'),
         ], 'config');

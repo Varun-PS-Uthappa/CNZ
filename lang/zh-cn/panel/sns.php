@@ -25,5 +25,5 @@ return [
     'status'            => '状态',
     'success'           => '数据保存成功',
     'twitter'           => 'Twitter',
-    'type'              => '类型',
+    'type'              => 'type',
 ];

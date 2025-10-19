@@ -10,7 +10,7 @@
 return [
     'back'        => '返回',
     'cancel'      => '取消',
-    'confirm'     => '确定',
+    'confirm'     => 'confirm',
     'hint'        => '提示',
     'hint_delete' => '确定要删除吗?',
     'hint_unload' => '确定要卸载吗?',

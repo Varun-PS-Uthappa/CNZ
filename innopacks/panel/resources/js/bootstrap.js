@@ -15,24 +15,24 @@ if (token) {
 
 axios.interceptors.request.use(
   config => {
-    // 在发送请求之前显示加载层
+    // Show a loading layer before sending the request
     layer.load(2, { shade: [0.3, '#fff'] });
     return config;
   },
   error => {
-    // 对请求错误做些什么
-    layer.closeAll('loading'); // 确保请求失败时关闭加载层
+    // Do something with the request error
+    layer.closeAll('loading'); // Ensure the loading layer is closed if the request fails.
     return Promise.reject(error);
   }
 );
 axios.interceptors.response.use(
   response => {
-    // 在响应成功时关闭加载层
+    // Close the loading layer if the response is successful
     layer.closeAll('loading');
     return response.data;
   },
   error => {
-    // 在响应失败时也关闭加载层
+    // Close the loading layer if the response fails
     layer.closeAll('loading');
     return Promise.reject(error);
   }

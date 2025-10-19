@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -74,9 +74,9 @@ class ProductImportService
     }
 
     /**
-     * 输入 "attributes": [{"attribute": "功能","attribute_value": "防水"},{"attribute": "功能","attribute_value": "保暖"}],
-     * 输出 "attributes": [{"attribute_id": "1", "attribute_value_id": "3"},{"attribute_id": "1", "attribute_value_id": "11"}],
-     * @param  $attributes
+     * Input "attributes": [{"attribute": "Function","attribute_value": "Waterproof"},{"attribute": "Function","attribute_value": "Warmth"}],
+     * Output "attributes": [{"attribute_id": "1", "attribute_value_id": "3"},{"attribute_id": "1", "attribute_value_id": "11"}],
+     * @param $attributes
      * @return array
      * @throws Exception|Throwable
      */
@@ -96,17 +96,17 @@ class ProductImportService
             }
 
             if (! isset($attribute['attribute']) || ! isset($attribute['attribute_value'])) {
-                throw new Exception('请提供 attribute 和 attribute_value');
+                throw new Exception('Please provide attribute and attribute_value');
             }
 
             $attributeRow = AttributeRepo::getInstance()->findOrCreateByName($attribute['attribute']);
             if (empty($attributeRow)) {
-                throw new Exception("无法创建属性 {$attribute['attribute']} ");
+                throw new Exception("Unable to create attribute {$attribute['attribute']}");
             }
 
             $attributeValueRow = ValueRepo::getInstance()->findOrCreateByName($attributeRow, $attribute['attribute_value']);
             if (empty($attributeValueRow)) {
-                throw new Exception("无法创建属性值 {$attribute['attribute_value']} ");
+                throw new Exception("Unable to create attribute value {$attribute['attribute_value']}");
             }
 
             $attribute['attribute_id']       = $attributeRow->id;
@@ -119,9 +119,9 @@ class ProductImportService
     }
 
     /**
-     * 输入 "categories": ["帽子", "鞋子"],
-     * 输出 "categories": [1, 2],
-     * @param  $categories
+     * Input "categories": ["hat", "shoes"],
+     * Output "categories": [1, 2],
+     * @param $categories
      * @return array
      * @throws Throwable
      */

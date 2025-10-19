@@ -15,9 +15,9 @@ $(function () {
         $('.is-invalid').removeClass('is-invalid');
         $('.invalid-feedback').removeClass('d-block');
 
-        // 获取 required 属性的 input 并且值为空的元素
+        // Get elements with an empty value and a required attribute.
         const requiredInputs = document.querySelectorAll('input[required], textarea[required], select[required]');
-        // 判断这些元素后面是否有错误提示信息，如果没有 则取父元素后面的 .invalid-feedback 显示
+// Check if there is an error message behind these elements. If not, display the .invalid-feedback attribute of the parent element.
         requiredInputs.forEach((el) => {
           if (!$(el).val()) {
             if (!$(el).next('.invalid-feedback').length) {
@@ -26,27 +26,27 @@ $(function () {
           }
         });
 
-        // 如果错误输入框在 tab 页面，则高亮显示对应的选项卡
+        // If the error input box is on the tab page, highlight the corresponding tab
         $('.invalid-feedback').each(function (index, el) {
           if ($(el).css('display') == 'block') {
             if (index == 0) {
-              inno.alert({msg: '请检查表单是否填写正确', type: 'danger'});
+              inno.alert({msg: 'Please check if the form is filled out correctly', type: 'danger'});
             }
 
-            // 兼容使用 element ui input、autocomplete 组件，在传统提交报错ui显示
+            // Compatible with element ui input and autocomplete components, and displayed in traditional submission error ui
             if ($(el).siblings('div[class^="el-"]')) {
               $(el).siblings('div[class^="el-"]').find('.el-input__inner').addClass('error-invalid-input')
             }
 
             if ($(el).parents('.tab-pane')) {
-              //高亮显示对应的选项卡
+              //Highlight the corresponding tab
               $(el).parents('.tab-pane').each(function (index, el) {
                 const id = $(el).prop('id');
                 $(`a[href="#${id}"], button[data-bs-target="#${id}"]`).addClass('error-invalid')[0].click();
               })
             }
 
-            // 页面滚动到错误输入框位置 只滚动一次
+            // The page scrolls to the wrong input box position only once
             if ($('#content').data('scroll') != 1) {
               $('#content').data('scroll', 1);
               setTimeout(() => {

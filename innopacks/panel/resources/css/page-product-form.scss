@@ -5,7 +5,7 @@ body.page-product-form {
         .el-input__wrapper {
           border-bottom-left-radius: 0;
           border-bottom-right-radius: 0;
-          // 增加高度以匹配其他input框
+          // Increase the height to match other input boxes
           min-height: 40px;
           height: 40px;
         }
@@ -20,7 +20,7 @@ body.page-product-form {
       max-height: 200px;
       padding: 10px 0;
       overflow-y: auto;
-      
+
       & > div {
         padding: 3px 10px;
         transition: all 0.2s ease-in-out;

@@ -34,7 +34,7 @@
       <div class="modal-body"></div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
@@ -52,7 +52,7 @@
       });
   })
 
-  // 允许拖拽上传
+  // Allow drag and drop upload
   $('.inno-common-file .img-upload-item').on('dragover', function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -76,7 +76,7 @@
   function imgUploadAjax(file, _self) {
     const fileType = _self.parents('.inno-common-file').data('file-type')
       if (file.type.indexOf(fileType) === -1) {
-          alert('请上传' + fileType);
+        alert('Please upload' + fileType);
           return;
       }
 

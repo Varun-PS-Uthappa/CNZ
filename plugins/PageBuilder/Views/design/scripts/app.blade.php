@@ -43,7 +43,7 @@
     let timeout;
     return function executedFunction(...args) {
       const context = this; // 保存 this 上下文
-      
+
       const later = () => {
         clearTimeout(timeout);
         func.apply(context, args); // 使用 apply 保持 this 上下文
@@ -66,7 +66,7 @@
   // 全局inno对象
   window.inno = window.inno || {};
   window.inno.randomString = randomString;
-  window.inno.debounce = debounce; // 添加 debounce 到 inno 对象
+  window.inno.debounce = debounce; // add debounce 到 inno 对象
 
   // 多语言填充函数
   function languagesFill(text) {

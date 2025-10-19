@@ -4,7 +4,7 @@
   }
 }
 
-// 生成 100 200 300 ... 1000 的宽度
+// Generate a width of 100 200 300 ... 1000
 @for $i from 1 through 10 {
   .wp-#{$i}00 {
     width: #{$i}00px;
@@ -19,35 +19,35 @@
   }
 }
 
-// 生成 100 200 300 ... 1000 的最小高度
+// Generate 100 200 Minimum height of 300 ... 1000
 @for $i from 1 through 10 {
   .h-min-#{$i}00 {
     min-height: #{$i}00px;
   }
 }
 
-// 生成 100 200 300 ... 1000 的最小宽度
+// Generate minimum width of 100, 200, 300 ... 1000
 @for $i from 1 through 10 {
   .w-min-#{$i}00 {
     min-width: #{$i}00px;
   }
 }
 
-// 生成 100 200 300 ... 1000 的最大宽度
+// Generate maximum width of 100, 200, 300 ... 1000
 @for $i from 1 through 10 {
   .w-max-#{$i}00 {
     max-width: #{$i}00px;
   }
 }
 
-// 生成 100 200 300 ... 1000 的高度
+// Generate height of 100, 200, 300 ... 1000
 @for $i from 1 through 10 {
   .hp-#{$i}00 {
     height: #{$i}00px;
   }
 }
 
-// 生成 10 20 30 ... 90 的高宽
+// Generate a height and width of 10 20 30 ... 90
 @for $i from 1 through 10 {
   .wh-#{$i}0 {
     height: #{$i}0px;
@@ -89,7 +89,7 @@ a {
   margin: 0 auto;
 }
 
-// table 响应试
+// table response test
 .table-response {
   thead {
     display: none;

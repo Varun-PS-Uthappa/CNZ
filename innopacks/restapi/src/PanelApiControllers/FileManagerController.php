@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -57,8 +57,7 @@ class FileManagerController extends BaseController
     }
 
     /**
-     * 获取文件管理器的基础配置数据
-     * Get basic configuration data for file manager
+     * Get basic configuration data for the file manager
      *
      * @return array
      */
@@ -83,7 +82,7 @@ class FileManagerController extends BaseController
             'type'        => $request->query('type', 'all'),
             'base_folder' => '/',
             'driver'      => plugin_setting('file_manager', 'driver', 'local'),
-            'title'       => plugin_setting('file_manager', 'driver') === 'oss' ? 'OSS 文件管理' : '图片空间',
+            'title' => plugin_setting('file_manager', 'driver') === 'oss' ? 'OSS File Management' : 'Image Space',
             'config'      => [
                 'driver'   => plugin_setting('file_manager', 'driver', 'local'),
                 'endpoint' => plugin_setting('file_manager', 'endpoint', ''),
@@ -145,9 +144,8 @@ class FileManagerController extends BaseController
             $page       = (int) $request->input('page', 1);
             $perPage    = (int) $request->input('per_page', 20);
             $keyword    = (string) $request->input('keyword', '');
-            $sort       = (string) $request->input('sort', 'created');  // 默认按创建时间排序
-            $order      = (string) $request->input('order', 'desc');    // 默认降序，最新的在前面
-
+            $sort = (string) $request->input('sort', 'created'); // Default sorting by creation time
+            $order = (string) $request->input('order', 'desc'); // Default descending order, with the newest first
             $service = $this->getService();
 
             return $service->getFiles($baseFolder, $keyword, $sort, $order, $page, $perPage);
@@ -433,14 +431,14 @@ class FileManagerController extends BaseController
                 ],
             ]);
 
-            return json_success('获取存储配置成功', $config);
+            return json_success('Successfully retrieved storage configuration', $config);
         } catch (\Exception $e) {
-            Log::error('获取存储配置失败:', [
+            Log::error('Failed to retrieve storage configuration:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            return json_fail('获取存储配置失败: '.$e->getMessage());
+            return json_fail('Failed to retrieve storage configuration:'.$e->getMessage());
         }
     }
 
@@ -491,7 +489,7 @@ class FileManagerController extends BaseController
                 'filesystems.file_manager.driver' => $driver,
             ]);
 
-            // 是OSS
+            // is OSS
             if ($driver == 'oss') {
                 config([
                     'filesystems.disks.s3.key'        => $key,
@@ -513,14 +511,14 @@ class FileManagerController extends BaseController
                 'cdn_domain' => $cdn_domain,
             ];
 
-            return json_success('存储配置保存成功', $configData);
+            return json_success('Storage configuration saved successfully', $configData);
         } catch (\Exception $e) {
-            Log::error('存储配置保存失败:', [
+            Log::error('Failed to save storage configuration:', [
                 'error' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            return json_fail('存储配置保存失败: '.$e->getMessage());
+            return json_fail('Storage configuration failed to save: '.$e->getMessage());
         }
     }
 }

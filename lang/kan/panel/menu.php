@@ -1,0 +1,71 @@
+<?php
+/**
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
+ *
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
+ * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
+ */
+
+return [
+    'account'            => 'ಖಾತೆ ಮಾಹಿತಿ',
+    'admins'             => 'ನಿರ್ವಾಹಕರ ನಿರ್ವಹಣೆ',
+    'analytics'          => 'ವೆಬ್‌ಸೈಟ್ ಡೇಟಾ',
+    'analytics_customer' => 'ಗ್ರಾಹಕರ ವಿಶ್ಲೇಷಣೆ',
+    'analytics_order'    => 'ಆರ್ಡರ್ ವಿಶ್ಲೇಷಣೆ',
+    'analytics_product'  => 'ಉತ್ಪನ್ನಗಳ ವಿಶ್ಲೇಷಣೆ',
+    'articles'           => 'ಲೇಖನಗಳ ನಿರ್ವಹಣೆ',
+    'attribute_groups'   => 'ಗುಣಲಕ್ಷಣಗಳ ಗುಂಪುಗಳು',
+    'attribute_values'   => 'ಗುಣಲಕ್ಷಣ ಮೌಲ್ಯಗಳು',
+    'attributes'         => 'ಗುಣಲಕ್ಷಣಗಳು',
+    'brands'             => 'ಬ್ರಾಂಡ್‌ಗಳು',
+    'catalogs'           => 'ಲೇಖನಗಳ ವರ್ಗಗಳು',
+    'categories'         => 'ಉತ್ಪನ್ನ ವರ್ಗಗಳು',
+
+    'countries'         => 'ದೇಶಗಳು',
+    'currencies'        => 'ಕರೆನ್ಸಿ ದರಗಳು',
+    'currency'          => 'ರೂಪಾಂತರ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    'customer_groups'   => 'ಗ್ರಾಹಕ ಗುಂಪುಗಳು',
+    'customers'         => 'ಗ್ರಾಹಕರ ನಿರ್ವಹಣೆ',
+    'dashboard'         => 'ನಿಯಂತ್ರಣ ಫಲಕ',
+    'divider_operation' => 'ಕಾರ್ಯಾಚರಣೆ ನಿರ್ವಹಣೆ',
+    'divider_system'    => 'ವ್ಯವಸ್ಥೆಯ ನಿರ್ವಹಣೆ',
+    'file_manager'      => 'ಕಡತ ನಿರ್ವಹಣೆ',
+    'locale'            => 'ಭಾಷೆ ನಿರ್ವಹಣೆ',
+    'locales'           => 'ಭಾಷಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    'localization'      => 'ಸ್ಥಳೀಕರಣ',
+    'marketplaces'      => 'ಮಾರುಕಟ್ಟೆಗಳು',
+    'order_returns'     => 'ರಿಟರ್ನ್ ನಿರ್ವಹಣೆ',
+    'orders'            => 'ಆರ್ಡರ್ ನಿರ್ವಹಣೆ',
+    'pages'             => 'ಪುಟಗಳ ನಿರ್ವಹಣೆ',
+    'plugin_settings'   => 'ಪ್ಲಗಿನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    'product'           => 'ಉತ್ಪನ್ನ ನಿರ್ವಹಣೆ',
+    'products'          => 'ಉತ್ಪನ್ನಗಳು',
+    'regions'           => 'ಪ್ರದೇಶ ಗುಂಪುಗಳು',
+    'reviews'           => 'ವಿಮರ್ಶೆಗಳು',
+    'roles'             => 'ನಿರ್ವಹಣಾ ಪಾತ್ರಗಳು',
+    'settings'          => 'ವ್ಯವಸ್ಥೆಯ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    'sns'               => 'ಮೂರನೇ ಪಕ್ಷದ ಲಾಗಿನ್',
+    'socials'           => 'ಸಾಮಾಜಿಕ ಲಾಗಿನ್',
+    'states'            => 'ರಾಜ್ಯಗಳು',
+    'tags'              => 'ಟ್ಯಾಗ್‌ಗಳು',
+    'tax_classes'       => 'ತೆರಿಗೆ ವರ್ಗಗಳು',
+    'tax_rates'         => 'ತೆರಿಗೆ ದರಗಳು',
+    'themes'            => 'ಥೀಮ್‌ಗಳು',
+    'themes_settings'   => 'ಇಂಟರ್ಫೇಸ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    'top_analytic'      => 'ವಿಶ್ಲೇಷಣೆ',
+    'top_content'       => 'ವಿಷಯ',
+    'top_customer'      => 'ಗ್ರಾಹಕರು',
+    'top_design'        => 'ವಿನ್ಯಾಸ',
+    'top_marketing'     => 'ಮಾರ್ಕೆಟಿಂಗ್',
+    'top_order'         => 'ಆರ್ಡರ್‌ಗಳು',
+    'top_plugin'        => 'ಪ್ಲಗಿನ್‌ಗಳು',
+    'top_product'       => 'ಉತ್ಪನ್ನಗಳು',
+    'top_setting'       => 'ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
+    'transactions'      => 'ಗ್ರಾಹಕ ವಹಿವಾಟುಗಳು',
+    'translations'      => 'ಅನುವಾದ ನಿರ್ವಹಣೆ',
+    'upload'            => 'ಅಪ್ಲೋಡ್ ಕಾರ್ಯ',
+    'weight_classes'    => 'ತೂಕ ಘಟಕಗಳು',
+    'withdrawals'       => 'ಗ್ರಾಹಕರ ವಿತರಣಾ ಮೊತ್ತ',
+];
+

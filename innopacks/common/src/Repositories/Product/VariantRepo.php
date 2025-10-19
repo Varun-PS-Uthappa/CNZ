@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -34,7 +34,7 @@ class VariantRepo
             return $originData;
         }
 
-        // 创建原始变体的索引
+        // Create an index of the original variant
         $variantIndex = [];
         foreach ($originData as $index => &$variant) {
             $variantName                = $variant['name']['en'] ?? '';
@@ -45,21 +45,21 @@ class VariantRepo
         foreach ($newData as $newVariant) {
             $newVariantName = $newVariant['name']['en'] ?? '';
 
-            // 使用索引直接定位变体
+            // Use the index to directly locate the variant
             if (isset($variantIndex[$newVariantName])) {
                 $index = $variantIndex[$newVariantName];
 
-                // 更新基本信息
+                // Update basic information
                 $result[$index]['name'] = $newVariant['name'];
 
-                // 为 values 创建索引
+                // Create an index for values
                 $valueIndex = [];
                 foreach ($result[$index]['values'] as $vIndex => &$value) {
                     $valueName              = $value['name']['en'] ?? '';
                     $valueIndex[$valueName] = $vIndex;
                 }
 
-                // 更新或添加新的 values
+                // Update or add new values
                 foreach ($newVariant['values'] as $newValue) {
                     $newValueName = $newValue['name']['en'] ?? '';
                     if (isset($valueIndex[$newValueName])) {

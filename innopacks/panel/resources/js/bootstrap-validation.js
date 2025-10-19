@@ -1,7 +1,7 @@
 $(function () {
   const forms = document.querySelectorAll(".needs-validation");
 
-  // 触发表单提交
+  // Triggering form submission
   $(document).on('click', '.submit-form', function(event) {
     const form = $(this).attr('form');
 
@@ -12,7 +12,7 @@ $(function () {
     }
   });
 
-  // 表单保存统一添加加载动画
+  // Add loading animation to form save
   $(document).on('submit', 'form', function(event) {
     if (!$(this).hasClass('no-load')) {
       layer.load(2, { shade: [0.2, '#fff'] });
@@ -32,7 +32,7 @@ $(function () {
 
         form.classList.add("was-validated");
         $('.nav-link, .nav-item').removeClass('error-invalid');
-        //  .is-invalid 除了 有 other-error class 的元素，其他的都移除， other-error 代表可能是自定义的错误提示，非必填的错误
+        //  .is-invalid Remove all elements except those with the other-error class. Other-error indicates a custom error message, which is not a required error.
         $('.is-invalid').each(function (index, el) {
           if (!$(el).hasClass('other-error')) {
             $(el).removeClass('is-invalid');
@@ -40,9 +40,9 @@ $(function () {
         });
         $('.invalid-feedback').removeClass('d-block');
 
-        // 获取 required 属性的 input 并且值为空的元素
+        // Gets the required input element with an empty value.
         const requiredInputs = document.querySelectorAll('input[required], textarea[required], select[required]');
-        // 判断这些元素后面是否有错误提示信息，如果没有 则取父元素后面的 .invalid-feedback 显示
+        // Determine whether there is an error message behind these elements. If not, take the .invalid-feedback behind the parent element to display
         requiredInputs.forEach((el) => {
           if (!$(el).val()) {
             if (!$(el).next('.invalid-feedback').length) {
@@ -52,25 +52,25 @@ $(function () {
         });
 
         let isErrorMsg = false;
-        // 如果错误输入框在 tab 页面，则高亮显示对应的选项卡
+        // If the error input box is on a tab page, the corresponding tab is highlighted
         $('.invalid-feedback').each(function (index, el) {
           if ($(el).css('display') == 'block') {
             isErrorMsg = true;
 
-            // 兼容使用 element ui input、autocomplete 组件，在传统提交报错ui显示
+            // Compatible with element ui input and autocomplete components, and displayed in traditional submission error ui
             if ($(el).siblings('div[class^="el-"]')) {
               $(el).siblings('div[class^="el-"]').find('.el-input__inner').addClass('error-invalid-input')
             }
 
             if ($(el).parents('.tab-pane')) {
-              //高亮显示对应的选项卡
+              //Highlight the corresponding tab
               $(el).parents('.tab-pane').each(function (index, el) {
                 const id = $(el).prop('id');
                 $(`a[href="#${id}"], button[data-bs-target="#${id}"]`).addClass('error-invalid')[0].click();
               })
             }
 
-            // 页面滚动到错误输入框位置 只滚动一次
+            // The page scrolls to the error input box position only once
             if ($('#content').data('scroll') != 1) {
               $('#content').data('scroll', 1);
               setTimeout(() => {
@@ -85,8 +85,7 @@ $(function () {
         });
 
         if (isErrorMsg) {
-          inno.msg('请检查表单是否填写正确');
-        }
+          inno.msg('Please check if the form is filled out correctly');        }
       },
       false
     );

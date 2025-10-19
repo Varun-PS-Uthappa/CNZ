@@ -12,7 +12,7 @@
         @include('shared.account-sidebar')
       </div>
       <div class="col-12 col-lg-9">
-        <!-- 余额概览 -->
+        <!-- Balance Overview -->
         <div class="wallet-card-box wallet-balance">
           <div class="wallet-card-title d-flex justify-content-between align-items-center">
             <span class="fw-bold">{{ __('front/account.balance_overview') }}</span>
@@ -40,7 +40,7 @@
             </div>
           </div>
           <div class="wallet-actions mt-3">
-            <a href="{{ account_route('wallet.withdrawals.create') }}" 
+            <a href="{{ account_route('wallet.withdrawals.create') }}"
                class="btn btn-primary {{ $has_pending_withdrawal ? 'disabled' : '' }}">
               <i class="bi bi-cash-coin"></i> {{ __('front/withdrawal.apply_withdrawal') }}
             </a>
@@ -50,7 +50,7 @@
           </div>
         </div>
 
-        <!-- 提现统计 -->
+        <!-- Withdrawal Statistics -->
         <div class="wallet-card-box wallet-withdrawals mt-4">
           <div class="wallet-card-title d-flex justify-content-between align-items-center">
             <span class="fw-bold">{{ __('front/withdrawal.withdrawal_info') }}</span>
@@ -88,7 +88,7 @@
           </div>
         </div>
 
-        <!-- 最近交易记录 -->
+        <!-- Recent Transaction Records -->
         <div class="wallet-card-box wallet-transactions mt-4">
           <div class="wallet-card-title d-flex justify-content-between align-items-center">
             <span class="fw-bold">{{ __('front/account.transactions') }}</span>
@@ -133,4 +133,3 @@
 
 @endsection
 
- 

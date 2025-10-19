@@ -2,13 +2,13 @@
   <div class="card-header d-flex justify-content-between align-items-center" style="height: 4rem;">
     <span>{{ $title }}</span>
     @if($id === 'customer_source_distribution')
-    <div class="btn-group">
-      <button class="btn btn-sm btn-primary active" onclick="switchSource{{ $id }}('pc_web')" id="source_btn_{{ $id }}_pc_web">PC网页</button>
-      <button class="btn btn-sm btn-success" onclick="switchSource{{ $id }}('mobile_web')" id="source_btn_{{ $id }}_mobile_web">手机网页</button>
-      <button class="btn btn-sm btn-info" onclick="switchSource{{ $id }}('miniapp')" id="source_btn_{{ $id }}_miniapp">小程序</button>
-      <button class="btn btn-sm btn-warning" onclick="switchSource{{ $id }}('wechat_official')" id="source_btn_{{ $id }}_wechat_official">微信公众号</button>
-      <button class="btn btn-sm btn-danger" onclick="switchSource{{ $id }}('app')" id="source_btn_{{ $id }}_app">APP应用</button>
-    </div>
+      <div class="button-group">
+        <button class="btn btn-sm btn-primary active" onclick="switchSource{{$id}}('pc_web')" id="source_btn_{{$id}}_pc_web">PCSport</button>
+        <button class="btn btn-sm btn-success" onclick="switchSource{{$id}}('mobile_web')" id="source_btn_{{$id}}_mobile_web">Change_Switch_Success</button>
+        <button class="btn btn-sm btn-info" onclick="switchSource{{$id}}('miniapp')" id="source_btn_{{$id}}_miniapp">Settings</button>
+        <button class="btn btn-sm btn-warning" onclick="switchSource{{$id}}('wechat_official')" id="source_btn_{{$id}}_wechat_official">Subscribe to switch</button>
+        <button class="btn btn-sm btn-danger" onclick="switchSource{{$id}}('app')" id="source_btn_{{$id}}_app">APP ID</button>
+      </div>
     @endif
   </div>
   <div class="card-body">
@@ -19,12 +19,12 @@
 <script>
   const ctx{{ $id }} = document.getElementById('{{ $id }}').getContext('2d');
   const colors{{ $id }} = ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'];
-  
+
   @if($id === 'customer_source_distribution')
   function switchSource{{ $id }}(sourceType) {
     const distributionData = @json($items ?? []);
     if (distributionData[sourceType]) {
-      // 更新图表数据
+      // Update chart data
       const chart = Chart.getChart('{{ $id }}');
       if (chart) {
         chart.data.labels = distributionData[sourceType].labels;
@@ -33,7 +33,7 @@
         chart.update();
       }
 
-      // 更新按钮状态
+      // Update button state
       document.querySelectorAll('[id^="source_btn_{{ $id }}_"]').forEach(btn => {
         btn.classList.remove('active');
       });
@@ -41,18 +41,18 @@
     }
   }
 
-  // 初始化时触发第一个来源的数据
+  // Trigger the data from the first source during initialization
   document.addEventListener('DOMContentLoaded', function() {
     switchSource{{ $id }}('pc_web');
   });
   @endif
 
-  // 删除数据
+  // Deleting data
   function removeData{{ $id }}() {
     const chart = Chart.getChart('{{ $id }}');
     if (chart) {
       const data = chart.data;
-      if (data.labels.length > 1) {  // 保持至少一个数据点
+      if (data.labels.length > 1) {  // Keep at least one data point
         data.labels.pop();
         data.datasets[0].data.pop();
         data.datasets[0].backgroundColor.pop();
@@ -101,4 +101,4 @@
     },
     options: options{{ $id }}
   });
-</script> 
+</script>

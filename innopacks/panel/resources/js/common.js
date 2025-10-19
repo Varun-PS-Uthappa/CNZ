@@ -5,10 +5,10 @@ export default {
       const input = $(`input[data-locale="${source_locale}"]`);
 
       const text = input.val();
-      
+
       const sourceInputName = input.attr('name');
       let fieldName = 'name';
-      
+
       if (sourceInputName) {
         const fieldMatch = sourceInputName.match(/translations\[[^\]]+\]\[([^\]]+)\]/);
         if (fieldMatch && fieldMatch[1]) {
@@ -86,14 +86,14 @@ export default {
       const inputarea = localeCodeContainer.find("input");
 
       let current_source;
-      // 首先尝试从locale-code的data属性获取
+      // First try to get the locale-code from the data attribute
       const localeCodeData = $(this)
         .closest(".locale-code")
         .data("locale-code");
       if (localeCodeData && localeCodeData !== "undefined") {
         current_source = localeCodeData;
       } else {
-        // 如果data属性不存在或为undefined，则从输入框的name属性中获取
+        // If the data attribute does not exist or is undefined, get it from the name attribute of the input box
         const inputName = textarea.length
           ? textarea.attr("name")
           : inputarea.attr("name");
@@ -214,7 +214,7 @@ export default {
 
   imgUploadAjax(file, _self, callback = null) {
     if (file.type.indexOf("image") === -1) {
-      alert("请上传图片文件");
+      alert("Please upload the image file");
       return;
     }
 
@@ -236,7 +236,7 @@ export default {
       });
   },
 
-  // bootstrap 表单验证, js 验证
+  // bootstrap form validation, js validation
   validateAndSubmitForm(form, callback) {
     $(document).on("click", `${form} .form-submit`, function (event) {
       if ($(form)[0].checkValidity() === false) {
@@ -259,12 +259,13 @@ export default {
   },
 
   /**
-   * 删除确认 弹出框
-   * @param {string} api 删除接口
-   * @param {boolean} handleResponseInternally 是否内部处理响应
+   * Delete confirmation popup
+   * @param {string} api delete interface
+   * @param {boolean} handleResponseInternally whether to handle the response internally
    * @returns {Promise}
    * @example
    */
+
   confirmDelete(api, handleResponseInternally = true) {
     return new Promise((resolve, reject) => {
       layer.confirm(
@@ -293,7 +294,7 @@ export default {
       );
     });
   },
-  // 获取url中的参数, url 传入的url，name 要获取的参数名
+  // Get the parameters in the url, url is the url passed in, name is the parameter name to be obtained
   getQueryString(name, url = window.location.href) {
     var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i");
     var r = url.split("?")[1] ? url.split("?")[1].match(reg) : null;

@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -438,15 +438,15 @@ class FileManagerService implements FileManagerInterface
     public function updateName(string $originPath, string $newPath): bool
     {
         try {
-            // Validate path security (防止路径遍历)
+            // Validate path security (prevent path traversal)
             $originPath = FileSecurityValidator::validateDirectoryPath($originPath);
-            $newPath    = FileSecurityValidator::validateDirectoryPath($newPath);
+            $newPath = FileSecurityValidator::validateDirectoryPath($newPath);
 
-            // Validate new file name security (防止文件名包含路径分隔符等)
+// Validate new file name security (prevent file names containing path separators, etc.)
             $newFileName = basename($newPath);
             FileSecurityValidator::validateFileName($newFileName);
 
-            // Validate file extension if it's a file rename (防止危险扩展名)
+// Validate file extension if it's a file rename (prevent dangerous extensions)
             if (pathinfo($newFileName, PATHINFO_EXTENSION)) {
                 FileSecurityValidator::validateFileExtension($newFileName);
             }
@@ -495,7 +495,7 @@ class FileManagerService implements FileManagerInterface
      */
     public function uploadFile(UploadedFile $file, string $savePath, string $originName): string
     {
-        // Validate file security (包括文件名和扩展名安全性)
+        // Validate file security (including file name and extension security)
         FileSecurityValidator::validateFile($originName);
 
         // Validate save path security

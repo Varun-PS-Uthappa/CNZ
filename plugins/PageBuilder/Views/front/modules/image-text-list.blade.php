@@ -5,7 +5,7 @@
 <div id="module-{{ $module_id }}" class="module-item module-image-text-list">
   <div class="module-content">
     <div class="{{ pb_get_width_class($content['width'] ?? 'wide') }}">
-      
+
       {{-- 模块标题 --}}
       @if(!empty($content['title'][$locale] ?? $content['title']))
         <div class="module-title-wrap text-center">
@@ -16,9 +16,9 @@
       {{-- 图文列表展示 --}}
       <div class="image-text-showcase">
         @if(!empty($content['imageTextItems']) && count($content['imageTextItems']) > 0)
-          <div class="image-text-grid image-text-grid-{{ $content['columns'] ?? 4 }}" 
-               @if($content['autoplay']) 
-                 data-autoplay="true" 
+          <div class="image-text-grid image-text-grid-{{ $content['columns'] ?? 4 }}"
+               @if($content['autoplay'])
+                 data-autoplay="true"
                  data-autoplay-speed="{{ $content['autoplaySpeed'] ?? 3000 }}"
                @endif>
             @foreach($content['imageTextItems'] as $item)
@@ -27,19 +27,19 @@
                   @if(!empty($item['link']['value']))
                     <a href="{{ $item['link']['value'] }}" class="item-link" target="_blank" rel="noopener">
                   @endif
-                  
-                  <img 
-                    src="{{ $item['image'][$locale] ?? $item['image'] }}" 
+
+                  <img
+                    src="{{ $item['image'][$locale] ?? $item['image'] }}"
                     alt="{{ $item['name'] }}"
                     class="item-image"
                     loading="lazy"
                   >
-                  
+
                   @if(!empty($item['link']['value']))
                     </a>
                   @endif
                 </div>
-                
+
                 @if($content['showNames'] ?? true)
                   <div class="item-name">{{ $item['name'] }}</div>
                 @endif
@@ -63,11 +63,11 @@
       <div class="edit-wrap">
         <div class="edit" onclick="editModule('{{ $module_id }}')">
           <i class="bi bi-pencil"></i>
-          <span>编辑</span>
+          <span>edit</span>
         </div>
         <div class="delete" onclick="deleteModule('{{ $module_id }}')">
           <i class="bi bi-trash"></i>
-          <span>删除</span>
+          <span>delete</span>
         </div>
         <div class="up" onclick="moveModule('{{ $module_id }}', 'up')">
           <i class="bi bi-arrow-up"></i>
@@ -214,26 +214,26 @@
 
 /* 响应式设计 */
 @media (max-width: 768px) {
-  
+
   .image-text-title {
     font-size: 20px;
   }
-  
+
   .image-text-grid-3,
   .image-text-grid-4,
   .image-text-grid-5,
   .image-text-grid-6 {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .image-text-item {
     padding: 12px !important;
   }
-  
+
   .item-image {
     height: 80px !important;
   }
-  
+
   .item-name {
     font-size: 12px;
   }
@@ -246,11 +246,11 @@
   .image-text-grid-6 {
     grid-template-columns: 1fr;
   }
-  
+
   .image-text-item {
     padding: 8px !important;
   }
-  
+
   .item-image {
     height: 60px !important;
   }
@@ -261,18 +261,18 @@
 // 图文列表轮播功能
 document.addEventListener('DOMContentLoaded', function() {
   const imageTextGrids = document.querySelectorAll('.image-text-grid[data-autoplay="true"]');
-  
+
   imageTextGrids.forEach(function(grid) {
     const autoplaySpeed = parseInt(grid.getAttribute('data-autoplay-speed')) || 3000;
     const items = grid.querySelectorAll('.image-text-item');
-    
+
     if (items.length > 0) {
       // 克隆图文项以实现无缝轮播
       items.forEach(function(item) {
         const clone = item.cloneNode(true);
         grid.appendChild(clone);
       });
-      
+
       // 设置轮播动画
       grid.style.animationDuration = (items.length * 2) + 's';
     }

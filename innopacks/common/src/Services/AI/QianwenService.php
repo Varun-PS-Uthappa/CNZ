@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -102,9 +102,9 @@ class QianwenService implements AIServiceInterface
     public static function getModelInfo(): array
     {
         return [
-            'name'        => '通义千问',
-            'provider'    => 'Alibaba',
-            'description' => '阿里云通义千问大模型',
+            'name' => 'Tongyi Qianwen',
+            'provider' => 'Alibaba',
+            'description' => 'Alibaba Cloud Tongyi Qianwen Large Model',
             'models'      => [
                 'qwen-max',
                 'qwen-plus',

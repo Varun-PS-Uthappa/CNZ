@@ -32,8 +32,8 @@ body {
   }
 
   pre {
-    white-space: pre-wrap; /* 换行 */
-    word-wrap: break-word; /* 防止长单词溢出 */
+    white-space: pre-wrap; /* Line break */
+    word-wrap: break-word; /* Prevent long words from overflowing */
   }
 
   .install-box {

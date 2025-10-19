@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -30,10 +30,10 @@ class BrandSimple extends JsonResource
             'name'          => $this->name,
             'slug'          => $this->slug,
             'logo_url'      => image_resize($this->logo),
-            'logo_original' => $this->logo, // 原图
-            'logo_large'    => image_resize($this->logo, 300, 150), // 大图，适合横向logo (2:1比例)
-            'logo_medium'   => image_resize($this->logo, 200, 100), // 中等尺寸 (2:1比例)
-            'logo_small'    => image_resize($this->logo, 120, 60), // 小尺寸 (2:1比例)
+            'logo_original' => $this->logo, // Original image
+            'logo_large' => image_resize($this->logo, 300, 150), // Large image, suitable for landscape logos (2:1 ratio)
+            'logo_medium' => image_resize($this->logo, 200, 100), // Medium size (2:1 ratio)
+            'logo_small' => image_resize($this->logo, 120, 60), // Small size (2:1 ratio)
             'active'        => (bool) $this->active,
         ];
 

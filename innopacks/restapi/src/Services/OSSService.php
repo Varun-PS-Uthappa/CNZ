@@ -65,7 +65,7 @@ class OSSService implements FileManagerInterface
 
         if (! empty($missing)) {
             Log::warning('OSS configuration incomplete:', ['missing' => $missing]);
-            throw new Exception('OSS 配置不完整，请检查以下配置：'.PHP_EOL.
+            throw new Exception('OSS configuration is incomplete, please check the following configuration:'.PHP_EOL.
                 implode(PHP_EOL, array_map(fn ($key) => "- {$key}", $missing)));
         }
     }
@@ -130,14 +130,14 @@ class OSSService implements FileManagerInterface
             $prefix = trim($baseFolder, '/');
             $prefix = $prefix ? $prefix.'/' : '';
 
-            // 获取所有对象
+            // Get all objects
             $result = $this->s3Client->listObjectsV2([
                 'Bucket'    => $this->bucket,
                 'Prefix'    => $prefix,
                 'Delimiter' => '/',
             ]);
 
-            // 格式化目录
+            // Format directory
             $directories = array_map(function ($prefix) {
                 $name = basename(rtrim($prefix['Prefix'], '/'));
 
@@ -153,39 +153,39 @@ class OSSService implements FileManagerInterface
                 ];
             }, $result['CommonPrefixes'] ?? []);
 
-            // 格式化文件
+            // Format the file
             $files = array_map(function ($object) {
                 if (substr($object['Key'], -1) === '/') {
                     return null;
                 }
                 $name = basename($object['Key']);
-                $url  = $this->getFileUrl($object['Key']);  // 使用 OSS 的 URL
+                $url = $this->getFileUrl($object['Key']); // Use OSS URL
 
                 return [
-                    'name'          => $name,
-                    'path'          => $object['Key'],  // 这里返回的是相对路径
-                    'is_dir'        => false,
-                    'thumb'         => $this->isImagePath($object['Key']) ? $url : url('/images/icons/file.png'),
-                    'url'           => $url,  // 这里应该返回完整的 URL
-                    'mime'          => $this->getMimeType($object['Key']) ?? 'application/octet-stream',
-                    'size'          => $object['Size'] ?? 0,
+                    'name' => $name,
+                    'path' => $object['Key'], // Returns a relative path
+                    'is_dir' => false,
+                    'thumb' => $this->isImagePath($object['Key']) ? $url : url('/images/icons/file.png'),
+                    'url' => $url, // Returns the full URL
+                    'mime' => $this->getMimeType($object['Key']) ?? 'application/octet-stream',
+                    'size' => $object['Size'] ?? 0,
                     'last_modified' => $object['LastModified'] ?? null,
                 ];
             }, $result['Contents'] ?? []);
 
-            // 过滤掉 null 值并合并目录和文件
+// Filter out null values ​​and merge directories and files
             $items = array_merge($directories, $files);
 
-            // 应用搜索过滤
+// Apply search filters
             if ($keyword) {
                 $items = array_filter($items, function ($item) use ($keyword) {
                     return stripos($item['name'], $keyword) !== false;
                 });
             }
 
-            // 排序
+            // Sorting
             usort($items, function ($a, $b) use ($sort, $order) {
-                // 目录始终排在文件前面
+// Directories always sort before files
                 if ($a['is_dir'] && ! $b['is_dir']) {
                     return -1;
                 }
@@ -199,7 +199,7 @@ class OSSService implements FileManagerInterface
                 } elseif ($sort === 'size') {
                     $result = ($a['size'] ?? 0) <=> ($b['size'] ?? 0);
                 } elseif ($sort === 'created') {
-                    // 处理 null 值的情况
+                    // Handle null value
                     $timeA  = $a['last_modified'] ?? 0;
                     $timeB  = $b['last_modified'] ?? 0;
                     $result = $timeA <=> $timeB;
@@ -208,23 +208,23 @@ class OSSService implements FileManagerInterface
                 return $order === 'desc' ? -$result : $result;
             });
 
-            // 计算总数（在分页之前）
+            // Calculate the total (before pagination)
             $total = count($items);
 
-            // 分页
+// Pagination
             $offset = ($page - 1) * $perPage;
-            $items  = array_slice($items, $offset, $perPage);
+            $items = array_slice($items, $offset, $perPage);
 
-            // 添加调试日志
+// Add debug logging
             Log::info('File pagination:', [
-                'total_items'    => $total,
-                'page'           => $page,
-                'per_page'       => $perPage,
-                'offset'         => $offset,
+                'total_items' => $total,
+                'page' => $page,
+                'per_page' => $perPage,
+                'offset' => $offset,
                 'returned_items' => count($items),
             ]);
 
-            // 返回前端期望的格式
+// Return the expected format by the frontend
             return [
                 'images'         => $items,
                 'image_total'    => $total,
@@ -250,19 +250,25 @@ class OSSService implements FileManagerInterface
 
     protected function getFileUrl(string $key): string
     {
-        // 如果配置了 CDN 域名，优先使用
+// If a CDN domain is configured, use it first.
+
         if ($this->cdnDomain) {
+
             return rtrim($this->cdnDomain, '/').'/'.ltrim($key, '/');
+
         }
 
-        // 否则使用 OSS 域名
-        $endpoint = config('filesystems.disks.s3.endpoint');
+        // Otherwise, use the OSS domain.
 
-        // 移除 endpoint 中可能存在的协议前缀
-        $endpoint = preg_replace('#^https?://#', '', $endpoint);
+    $endpoint = config('filesystems.disks.s3.endpoint');
 
-        // 直接拼接 bucket.endpoint/key 的格式
-        return sprintf('https://%s/%s', $endpoint, ltrim($key, '/'));
+// Remove any protocol prefix from the endpoint.
+
+    $endpoint = preg_replace('#^https?://#', '', $endpoint);
+
+// Concatenate directly to the format of bucket.endpoint/key.
+
+return sprintf('https://%s/%s', $endpoint, ltrim($key, '/'));
     }
 
     public function getDirectories(string $baseFolder = '/'): array
@@ -277,7 +283,7 @@ class OSSService implements FileManagerInterface
                 'Delimiter' => '/',
             ]);
 
-            // 添加根目录
+            // Add root directory
             $directories = [
                 [
                     'id'     => '/',
@@ -288,7 +294,7 @@ class OSSService implements FileManagerInterface
                 ],
             ];
 
-            // 处理子目录
+            // Process subdirectories
             foreach ($result['CommonPrefixes'] ?? [] as $prefix) {
                 $path   = rtrim($prefix['Prefix'], '/');
                 $name   = basename($path);
@@ -304,7 +310,7 @@ class OSSService implements FileManagerInterface
                 ];
             }
 
-            // 添加调试日志
+            // Add debug log
             Log::info('OSS directories:', [
                 'baseFolder'  => $baseFolder,
                 'directories' => $directories,
@@ -626,7 +632,7 @@ class OSSService implements FileManagerInterface
     }
 
     /**
-     * 检查文件是否是图片
+     * Check if the file is an image
      */
     protected function isImagePath(string $path): bool
     {
@@ -636,7 +642,7 @@ class OSSService implements FileManagerInterface
     }
 
     /**
-     * 获取文件的MIME类型
+     * Get the MIME type of a file
      */
     protected function getMimeType(string $path): ?string
     {
@@ -653,7 +659,7 @@ class OSSService implements FileManagerInterface
     }
 
     /**
-     * 解析大小字符串（如 "2M", "500K"）
+     * Parse size strings (e.g. "2M", "500K")
      */
     protected function parseSize(string $size): int
     {

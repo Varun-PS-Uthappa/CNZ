@@ -1,106 +1,106 @@
-# InnoShop 安装程序测试
+# CodeNish  Installer Tests
 
-本目录包含 InnoShop 安装程序的测试用例。
+This directory contains test cases for the CodeNish installer.
 
-## 目录结构
+## Directory Structure
 
 ```
 tests/
-├── Database/          # 数据库相关测试
-├── Environment/       # 环境检查相关测试
-├── InstallerTest.php  # 安装程序主要测试
-└── TestCase.php       # 测试基类
+├── Database/ # Database-related tests
+├── Environment/ # Environment check-related tests
+├── InstallerTest.php # Main installer test
+└── TestCase.php # Test base class
 ```
 
-## 测试内容
+## Test Contents
 
-### 1. 安装程序测试 (InstallerTest.php)
+### 1. Installer Test (InstallerTest.php)
 
-- MySQL 安装测试
-  - 数据库连接测试
-  - 配置生成测试
-  - 环境检查测试
+- MySQL Installation Test
+- Database Connection Test
+- Configuration Generation Test
+- Environment Check Test
 
-- SQLite 安装测试
-  - 数据库连接测试
-  - 配置生成测试
-  - 环境检查测试
+- SQLite Installation Test
+- Database Connection Test
+- Configuration Generation Test
+- Environment Check Test
 
-- 无效数据测试
-  - 无效数据库配置测试
-  - 无效管理员信息测试
+- Invalid Data Test
+- Invalid Database Configuration Test
+- Invalid Administrator Information Test
 
-- 安装状态检查
-  - 安装状态检测
-  - 文件系统操作测试
+- Installation Status Check
+- Installation Status Detection
+- File System Operation Test
 
-- 路由测试
-  - 安装页面路由测试
-  - 首页路由测试
+- Routing Test
+- Installation Page Routing Test
+- Home Page Routing Test
 
-### 2. 数据库测试 (Database/)
+### 2. Database Test (Database/)
 
-- MySQL 数据库测试
-- SQLite 数据库测试
+- MySQL Database Test
+- SQLite Database Test
 
-### 3. 环境检查测试 (Environment/)
+### 3. Environment Check Tests (Environment/)
 
-- PHP 版本检查
-- 必要扩展检查
-- 目录权限检查
+- PHP Version Check
+- Required Extension Check
+- Directory Permission Check
 
-## 运行测试
+## Run Tests
 
-### 运行所有测试
+### Run All Tests
 
 ```bash
 php artisan test innopacks/install/tests
 ```
 
-### 运行特定测试文件
+### Run a Specific Test File
 
 ```bash
 php artisan test innopacks/install/tests/InstallerTest.php
 ```
 
-### 运行特定测试方法
+### Run a Specific Test Method
 
 ```bash
 php artisan test --filter test_can_install_with_my_sql innopacks/install/tests/InstallerTest.php
 ```
 
-## 测试环境要求
+### Test Environment Requirements
 
-1. PHP 版本要求
-   - PHP >= 8.0
+1. PHP Version Requirements
+- PHP >= 8.0
 
-2. 必要的 PHP 扩展
-   - PDO
-   - PDO_MySQL
-   - PDO_SQLite
-   - OpenSSL
-   - Mbstring
-   - Tokenizer
-   - XML
-   - Ctype
-   - JSON
+2. Required PHP Extensions
+- PDO
+- PDO_MySQL
+- PDO_SQLite
+- OpenSSL
+- Mbstring
+- Tokenizer
+- XML
+- Ctype
+- JSON
 
-3. 目录权限
-   - storage/ 目录可写
-   - bootstrap/cache/ 目录可写
-   - .env 文件可写
+3. Directory Permissions
+- Writable storage/ directory
+- Writable bootstrap/cache/ directory
+- Writable .env file
 
-## 注意事项
+## Notes
 
-1. 测试使用模拟（Mock）对象，不会实际修改数据库
-2. 测试过程中会创建临时文件和目录
-3. 测试完成后会自动清理临时文件
-4. 确保测试环境与生产环境隔离
+1. Tests use mock objects and do not modify the database.
+2. Temporary files and directories are created during testing.
+3. Temporary files are automatically cleaned up after the test completes.
+4. Ensure that the test environment is isolated from the production environment.
 
-## 贡献指南
+## Contribution Guidelines
 
-1. 编写新测试时，请继承 `TestCase` 类
-2. 测试方法名应该清晰表达测试目的
-3. 每个测试方法应该只测试一个功能点
-4. 使用 `@dataProvider` 进行数据驱动测试
-5. 保持测试代码的可读性和可维护性 
+1. When writing new tests, extend the `TestCase` class.
+2. Test method names should clearly express the test's purpose.
+3. Each test method should test only one functional point.
+4. Use `@dataProvider` for data-driven testing.
+5. Maintain readability and maintainability of test code.

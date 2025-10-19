@@ -170,13 +170,13 @@
       const deleteForm = ref(null);
       const open = (id) => {
      ElMessageBox.confirm(
-      '确定要删除吗?',
-      '提示',
-      {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning',
-      }
+       'Are you sure you want to delete this item?',
+       'Confirmation',
+       {
+         confirmButtonText: 'Confirm',
+         cancelButtonText: 'Cancel',
+         type: 'warning',
+       }
      )
     .then(() => {
       const deleteUrl = urls.base_url + '/attribute_groups/' + id;

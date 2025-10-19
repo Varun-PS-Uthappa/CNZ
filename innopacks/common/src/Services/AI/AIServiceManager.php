@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -151,13 +151,13 @@ class AIServiceManager
      */
     public function getModelForPurpose(?string $purpose): string
     {
-        // 优先使用后台设置的默认模型
+        // Use the default model set in the backend first
         $userDefaultModel = system_setting('ai_model');
         if ($userDefaultModel && isset($this->config['models'][$userDefaultModel])) {
             return $userDefaultModel;
         }
 
-        // 如果用户没有设置，使用配置中的默认模型
+// If the user hasn't set a default model, use the default model in the configuration
         return $this->config['default_model'] ?? 'openai';
     }
 
@@ -351,7 +351,7 @@ class AIServiceManager
     }
 
     /**
-     * 重新加载配置
+     * Reload configuration
      */
     public function reloadConfig(): void
     {

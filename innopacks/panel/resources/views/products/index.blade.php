@@ -191,14 +191,14 @@
               }, 1000);
             }).catch(error => {
               let errorMessage = '{{ __("common/base.error") }}';
-              
+
               // Standard axios error handling
               if (error.response?.data?.message) {
                 errorMessage = error.response.data.message;
               } else if (error.message) {
                 errorMessage = error.message;
               }
-              
+
               ElMessage({
                 type: 'error',
                 message: errorMessage,
@@ -279,11 +279,11 @@
           axios.post("{{ panel_route('products.bulk.update') }}", payload).then(response => {
               if (response && response.success) {
                 ElMessage({
-                  type: 'success', 
+                  type: 'success',
                   message: response.message
                 });
                 dialogVisible.value[action] = false;
-                
+
                 // Reset form data
                 if (bulkFormData.value[action] && typeof bulkFormData.value[action] === 'object') {
                   if (bulkFormData.value[action].mode) {
@@ -297,18 +297,18 @@
                   window.location.reload();
                 }, 1000);
               } else {
-                throw new Error(response?.message || '响应格式错误');
+                throw new Error(response?.message || 'Response format error');
               }
             }).catch(error => {
               let errorMessage = '{{ __("common/base.error") }}';
-              
+
               // Standard axios error handling
               if (error.response?.data?.message) {
                 errorMessage = error.response.data.message;
               } else if (error.message) {
                 errorMessage = error.message;
               }
-              
+
               ElMessage({
                 type: 'error',
                 message: errorMessage,

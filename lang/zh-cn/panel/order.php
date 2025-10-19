@@ -8,7 +8,7 @@
  */
 
 return [
-    'add'                        => '添加',
+    'add'                        => 'add',
     'add_failed!'                => '添加失败！',
     'add_successfully'           => '添加成功！',
     'address'                    => '地址',
@@ -32,7 +32,7 @@ return [
     'calling_code'               => '国家代码',
     'cancelled'                  => '已取消',
     'close'                      => '关闭',
-    'comment'                    => '备注',
+    'comment'                    => 'comment',
     'completed'                  => '已完成',
     'confirm'                    => '确认',
     'create_time'                => '创建时间',
@@ -45,8 +45,8 @@ return [
     'customer_name'              => '客户名称',
     'customer_remarks'           => '客户备注',
     'date_time'                  => '更新时间',
-    'delete'                     => '删除',
-    'delete_successfully'        => '删除成功！',
+    'delete'                     => 'delete',
+    'delete_successfully'        => 'deleted_success！',
     'edit_logistics_information' => '编辑物流信息',
     'email'                      => '电子邮件',
     'express_company'            => '快递公司',

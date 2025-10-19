@@ -71,7 +71,7 @@ Views/                            # 视图层
     ├── home.blade.php           # 首页模板
     ├── page.blade.php           # 页面模板
     ├── modules/                 # 模块模板
-    │   ├── slideshow.blade.php      # 幻灯片模块
+    │   ├── slideshow.blade.php      # slideshow
     │   ├── rich_text.blade.php      # 富文本模块
     │   ├── left_image_right_text.blade.php # 左图右文模块
     │   ├── grid_square.blade.php    # 网格方块模块
@@ -171,15 +171,15 @@ PageBuilder的数据流转遵循以下路径：
 
 #### 2. 设计模式控制
 - **design参数**：URL参数控制是否显示编辑工具栏
-- **编辑工具栏**：hover时显示的编辑、删除、排序按钮
+- **编辑工具栏**：hover时显示的编辑、delete、排序按钮
 - **响应式预览**：支持PC、平板、手机三种设备预览
 
 #### 3. 模块生命周期
 - **创建**：从模块库拖拽到预览区
-- **编辑**：点击模块进入编辑模式
+- **edit**：点击模块进入编辑模式
 - **更新**：参数变化触发实时预览
 - **保存**：数据持久化到数据库
-- **删除**：从页面中移除模块
+- **delete**：从页面中移除模块
 
 #### 4. 组件通信机制
 
@@ -429,7 +429,7 @@ PageBuilder 是一个基于 Vue.js + Laravel 的可视化页面构建器，采�
 public static function getModules(): array
 {
     return [
-                title'   => '幻灯片模块',
+                title'   => 'slideshow',
         code  => 'slideshow',
           icon'    => '<i class=bi bi-images"></i>',
          content

@@ -74,7 +74,7 @@
                                class="form-control">
                       </td>
                       <td class="text-end">
-                        <button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">删除</button>
+                        <button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">Delete</button>
                       </td>
                     </tr>
                   @endforeach
@@ -82,7 +82,7 @@
                   <tfoot>
                   <tr>
                     <td colspan="3" class="text-end">
-                      <button type="button" class="btn btn-primary" onclick="addSlide(this)">添加</button>
+                      <button type="button" class="btn btn-primary" onclick="addSlide(this)">add</button>
                     </td>
                   </tr>
                 </table>
@@ -251,26 +251,26 @@
       getZones(countryId);
     });
 
-    // 获取所有国家数据
+    // Get all country data
     function getCountries() {
       axios.get('{{ front_route('countries.index') }}').then(function (res) {
         var countries = res.data;
         var countrySelect = $('select[name="country_code"]');
         countrySelect.empty();
-        countrySelect.append('<option value="">请选择国家</option>');
+        countrySelect.append('<option value="">Please select your country</option>');
         countries.forEach(function (country) {
           countrySelect.append('<option value="' + country.code + '"' + (country.code == countryCode ? ' selected' : '') + '>' + country.name + '</option>');
         });
       });
     }
 
-    // 获取对应国家的省份数据 countries/72
+    // Get the province data of the corresponding country countries/72
     function getZones(countryId) {
       axios.get('{{ front_route('countries.index') }}/' + countryId).then(function (res) {
         var zones = res.data;
         var zoneSelect = $('select[name="state_code"]');
         zoneSelect.prop('disabled', false).empty();
-        zoneSelect.append('<option value="">请选择省份</option>');
+        zoneSelect.append('<option value="">Please select a province</option>');
         zones.forEach(function (zone) {
           zoneSelect.append('<option value="' + zone.code + '"' + (zone.code == stateCode ? ' selected' : '') + '>' + zone.name + '</option>');
         });
@@ -313,7 +313,7 @@
           <input type="text" name="slideshow[${index}][link]" class="form-control">
         </td>
         <td class="text-end">
-          <button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">删除</button>
+          <button type="button" class="btn btn-danger" onclick="this.closest('tr').remove()">delete</button>
         </td>
       </tr>
     `;

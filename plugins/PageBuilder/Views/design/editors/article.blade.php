@@ -2,7 +2,7 @@
 <template id="module-editor-article-template">
   <div class="article-editor">
     <div class="top-spacing"></div>
-    
+
     {{-- 模块宽度设置 --}}
     <div class="editor-section">
       <div class="section-title">
@@ -11,20 +11,20 @@
       </div>
       <div class="section-content">
         <div class="segmented-buttons">
-          <div 
-            :class="['segmented-btn', { active: form.width === 'narrow' }]" 
+          <div
+            :class="['segmented-btn', { active: form.width === 'narrow' }]"
             @click="setModuleWidth('narrow')"
           >
             窄屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: form.width === 'wide' }]" 
+          <div
+            :class="['segmented-btn', { active: form.width === 'wide' }]"
             @click="setModuleWidth('wide')"
           >
             宽屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: form.width === 'full' }]" 
+          <div
+            :class="['segmented-btn', { active: form.width === 'full' }]"
             @click="setModuleWidth('full')"
           >
             全屏
@@ -40,9 +40,9 @@
         模块标题
       </div>
       <div class="section-content">
-        <text-i18n 
-          v-model="form.title" 
-          @change="onChange" 
+        <text-i18n
+          v-model="form.title"
+          @change="onChange"
           placeholder="请输入模块标题"
         ></text-i18n>
       </div>
@@ -55,9 +55,9 @@
         副标题
       </div>
       <div class="section-content">
-        <text-i18n 
-          v-model="form.subtitle" 
-          @change="onChange" 
+        <text-i18n
+          v-model="form.subtitle"
+          @change="onChange"
           placeholder="请输入副标题"
         ></text-i18n>
       </div>
@@ -104,14 +104,14 @@
         </div>
 
         <div class="search-section">
-          <el-autocomplete 
-            v-model="keyword" 
-            value-key="name" 
+          <el-autocomplete
+            v-model="keyword"
+            value-key="name"
             size="small"
-            :fetch-suggestions="querySearch" 
-            placeholder="请输入关键字搜索文章" 
+            :fetch-suggestions="querySearch"
+            placeholder="请输入关键字搜索文章"
             :highlight-first-item="true"
-            @select="handleSelect" 
+            @select="handleSelect"
             style="width: 100%;"
           >
           </el-autocomplete>
@@ -119,9 +119,9 @@
 
         <div class="articles-section" v-loading="loading">
           <template v-if="articleData.length">
-            <draggable 
-              ghost-class="dragabble-ghost" 
-              :list="articleData" 
+            <draggable
+              ghost-class="dragabble-ghost"
+              :list="articleData"
               @change="itemChange"
               :options="{ animation: 330, handle: '.drag-handle' }"
             >
@@ -134,7 +134,7 @@
                   <span class="article-title">@{{ item.name }}</span>
                 </div>
                 <div class="article-actions">
-                  <el-tooltip effect="dark" content="删除" placement="left">
+                  <el-tooltip effect="dark" content="delete" placement="left">
                     <div class="remove-btn" @click="removeArticle(index)">
                       <i class="el-icon-delete"></i>
                     </div>
@@ -218,7 +218,7 @@
         if (this.debounceTimer) {
           clearTimeout(this.debounceTimer);
         }
-        
+
         // 设置新的定时器
         this.debounceTimer = setTimeout(() => {
           this.$emit('on-changed', this.form);
@@ -249,7 +249,7 @@
 
         axios.get('api/panel/articles/names?ids=' + this.form.articles.map(e => e.id).join(','), {
           headers: {
-            
+
           }
         }).then((res) => {
           this.loading = false;
@@ -262,7 +262,7 @@
       querySearch(keyword, cb) {
         axios.get('api/panel/articles/autocomplete?keyword=' + encodeURIComponent(keyword), {
           headers: {
-            
+
           }
         }).then((res) => {
           cb(res.data);
@@ -295,7 +295,7 @@
 
 <style>
   /* article 编辑器特定样式 */
-  
+
   .search-section {
     margin-bottom: 16px;
   }

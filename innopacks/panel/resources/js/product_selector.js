@@ -8,17 +8,17 @@ const ProductSelector = {
 
     const finalOptions = { ...defaultOptions, ...options };
 
-    // 直接注册全局回调
+    // Directly register global callback
     window.productSelectorCallback = function(product) {
       if (typeof callback === "function") {
         callback(product);
       }
     };
 
-   
+
     layer.open({
       type: 2,
-      title: "产品选择器", 
+      title: "Product Selector",
       shadeClose: false,
       shade: 0.8,
       area: ["800px", "800px"],
@@ -27,4 +27,4 @@ const ProductSelector = {
   }
 };
 
-export default ProductSelector; 
+export default ProductSelector;

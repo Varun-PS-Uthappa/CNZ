@@ -1,4 +1,4 @@
-{{-- 分类详细描述区域 --}}
+{{-- Category Detailed Description Area --}}
 @if($category->fallbackName('content'))
 <div class="mt-5">
   <div class="card border-0 shadow-sm">

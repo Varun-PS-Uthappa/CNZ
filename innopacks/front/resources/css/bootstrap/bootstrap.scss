@@ -3,7 +3,7 @@ $primary: #E91E63;
 $font-size-base: 0.84rem;
 $border-radius: 0.275rem;
 
-// 开启负边距
+// Enable negative margins
 $enable-negative-margins: true;
 // $body-bg: #f7f8f4;
 
@@ -59,10 +59,10 @@ $pagination-focus-color: #606266;
     }
   }
 }
- 
+
 .accordion-button:not(.collapsed) {
-  background-color:$primary; 
-  color: rgb(12, 11, 11); 
+  background-color:$primary;
+  color: rgb(12, 11, 11);
 }
 
 $form-validation-states: (

@@ -10,20 +10,20 @@
       </div>
       <div class="section-content">
         <div class="segmented-buttons">
-          <div 
-            :class="['segmented-btn', { active: module.width === 'narrow' }]" 
+          <div
+            :class="['segmented-btn', { active: module.width === 'narrow' }]"
             @click="module.width = 'narrow'"
           >
             窄屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: module.width === 'wide' }]" 
+          <div
+            :class="['segmented-btn', { active: module.width === 'wide' }]"
             @click="module.width = 'wide'"
           >
             宽屏
           </div>
-          <div 
-            :class="['segmented-btn', { active: module.width === 'full' }]" 
+          <div
+            :class="['segmented-btn', { active: module.width === 'full' }]"
             @click="module.width = 'full'"
           >
             全屏
@@ -62,12 +62,12 @@
                   <span v-else>未设置标题</span>
                 </div>
               </div>
-              
+
               <div class="slide-actions">
-                <el-button 
-                  type="danger" 
-                  size="mini" 
-                  icon="el-icon-delete" 
+                <el-button
+                  type="danger"
+                  size="mini"
+                  icon="el-icon-delete"
                   circle
                   @click.stop="removeImage(index)"
                 ></el-button>
@@ -171,7 +171,7 @@
                 <div class="setting-group">
                   <label class="form-label">内容位置</label>
                   <div style="display: flex; gap: 10px; margin-top: 10px;">
-                    <el-button 
+                    <el-button
                       :type="item.title_align === 'left' ? 'primary' : 'default'"
                       size="small"
                       @click="item.title_align = 'left'; onChange()"
@@ -179,7 +179,7 @@
                     >
                       左侧
                     </el-button>
-                    <el-button 
+                    <el-button
                       :type="item.title_align === 'center' ? 'primary' : 'default'"
                       size="small"
                       @click="item.title_align = 'center'; onChange()"
@@ -187,7 +187,7 @@
                     >
                       居中
                     </el-button>
-                    <el-button 
+                    <el-button
                       :type="item.title_align === 'right' ? 'primary' : 'default'"
                       size="small"
                       @click="item.title_align = 'right'; onChange()"
@@ -324,7 +324,7 @@ Vue.component('module-editor-slideshow', {
       if (this.debounceTimer) {
         clearTimeout(this.debounceTimer);
       }
-      
+
       // 设置新的定时器
       this.debounceTimer = setTimeout(() => {
         this.$emit('on-changed', this.module);
@@ -333,18 +333,18 @@ Vue.component('module-editor-slideshow', {
 
     removeImage(index) {
       this.$confirm('确定要删除这个幻灯片吗？', '提示', {
-        confirmButtonText: '确定',
+        confirmButtonText: 'confirm',
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
         this.module.images.splice(index, 1);
-        this.$message.success('删除成功');
+        this.$message.success('deleted_success');
       }).catch(() => {});
     },
 
     toggleSlide(index) {
       this.isToggling = true;
-      
+
       // 关闭其他幻灯片
       this.module.images.forEach((item, key) => {
         if (key !== index) {
@@ -354,7 +354,7 @@ Vue.component('module-editor-slideshow', {
       // 切换当前幻灯片
       const currentShow = this.module.images[index].show;
       this.$set(this.module.images[index], 'show', !currentShow);
-      
+
       // 延迟重置标志，确保DOM更新完成
       this.$nextTick(() => {
         this.isToggling = false;
@@ -366,12 +366,12 @@ Vue.component('module-editor-slideshow', {
       this.module.images.forEach(item => {
         item.show = false;
       });
-      
+
       // 添加新幻灯片
       this.module.images.push({
-        image: this.getDefaultImage(), 
+        image: this.getDefaultImage(),
         link: {
-          type: 'product', 
+          type: 'product',
           value: ''
         },
         button_link: {
@@ -390,10 +390,10 @@ Vue.component('module-editor-slideshow', {
         title_align: 'center',
         show: true
       });
-      
+
       this.$message.success('添加幻灯片成功');
     },
-    
+
     languagesFill(text) {
       const obj = {};
       $languages.forEach(e => {
@@ -410,9 +410,9 @@ Vue.component('module-editor-slideshow', {
       if (!image) {
         return PLACEHOLDER_IMAGE_URL;
       }
-      
+
       let imageUrl = '';
-      
+
       if (typeof image === 'string') {
         imageUrl = image;
       } else if (typeof image === 'object') {
@@ -422,20 +422,20 @@ Vue.component('module-editor-slideshow', {
           return PLACEHOLDER_IMAGE_URL;
         }
       }
-      
+
       // 如果是完整URL，直接返回
       if (imageUrl.indexOf('http') === 0) {
         return imageUrl;
       }
-      
+
       // 如果是相对路径，添加asset前缀
       const fullUrl = asset + imageUrl;
-      
+
       // 使用image_resize函数生成缩略图
       if (typeof image_resize === 'function') {
         return image_resize(fullUrl, width, height);
       }
-      
+
       return fullUrl;
     },
 

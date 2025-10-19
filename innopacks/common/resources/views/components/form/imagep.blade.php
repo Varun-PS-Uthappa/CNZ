@@ -28,7 +28,7 @@
                 <div class="modal-body"></div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
@@ -46,7 +46,7 @@
             });
         })
 
-        // 允许拖拽上传
+        // Allow drag and drop upload
         $('.is-up-file .img-upload-item').on('dragover', function (e) {
             e.preventDefault();
             e.stopPropagation();
@@ -85,7 +85,7 @@
 
         function imgUploadAjax(file, _self) {
             if (file.type.indexOf('image') === -1) {
-                alert('请上传图片文件');
+              alert('Please upload the image file');
                 return;
             }
 
@@ -103,12 +103,11 @@
                         _self.find('.tool-wrap').removeClass('d-none');
                         _self.find('.img-info').html('<img src="' + url + '" class="img-fluid" data-origin-img="' + url + '">');
                     } else {
-                        layer.msg(response.message || '上传失败', {icon: 2});
+                      layer.msg(response.message || 'Upload failed', {icon: 2});
                     }
                 })
                 .catch(function (error) {
-                    layer.msg(error.response?.data?.message || '上传失败', {icon: 2});
-                })
+                  layer.msg(error.response?.data?.message || 'Upload failed', {icon: 2});                })
                 .finally(function () {
                     _self.find('.img-loading').addClass('d-none');
                 });

@@ -4,7 +4,7 @@
   }
 }
 
-// 生成 100 200 300 ... 1000 的宽度
+// Generate widths of 100 200 300 ... 1000
 @for $i from 1 through 10 {
   .wp-#{$i}00 {
     width: #{$i}00px;
@@ -19,42 +19,42 @@
   }
 }
 
-// 生成 100 200 300 ... 1000 的最小高度
+// Generates a minimum height of 100, 200, 300, ... 1000
 @for $i from 1 through 10 {
   .h-min-#{$i}00 {
     min-height: #{$i}00px;
   }
 }
 
-// 生成 100 200 300 ... 1000 的最大高度
+// Generates a maximum height of 100, 200, 300, ... 1000
 @for $i from 1 through 10 {
   .h-max-#{$i}00 {
     max-height: #{$i}00px;
   }
 }
 
-// 生成 100 200 300 ... 1000 的最小宽度
+// Generates a minimum width of 100, 200, 300, ... 1000
 @for $i from 1 through 10 {
   .w-min-#{$i}00 {
     min-width: #{$i}00px;
   }
 }
 
-// 生成 100 200 300 ... 1000 的最大宽度
+// Generates a maximum width of 100, 200, 300, ... Maximum width of 1000
 @for $i from 1 through 10 {
   .w-max-#{$i}00 {
     max-width: #{$i}00px;
   }
 }
 
-// 生成 100 200 300 ... 1000 的高度
+// Generates heights of 100, 200, 300, ... 1000
 @for $i from 1 through 10 {
   .hp-#{$i}00 {
     height: #{$i}00px;
   }
 }
 
-// 生成 10 20 30 ... 90 的高宽
+// Generates heights and widths of 10, 20, 30, ... 90
 @for $i from 1 through 10 {
   .wh-#{$i}0 {
     height: #{$i}0px;
@@ -467,7 +467,7 @@ body {
   display: flex;
   justify-content: center;
   // border: 1px solid #f5f5f5;
-  // 动画 从下面弹出
+  // Animation pops up from the bottom
   animation: slide-up 0.4s ease-out;
   // display: none;
 

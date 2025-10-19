@@ -1,9 +1,9 @@
 <?php
 /**
- * Copyright (c) Since 2024 InnoShop - All Rights Reserved
+ * Copyright (c) Since 2025 CodeNish Technology Pvt Ltd - All Rights Reserved
  *
- * @link       https://www.innoshop.com
- * @author     InnoShop <team@innoshop.com>
+ * @link       https://www.codenish.com
+ * @author     CodeNish Techology <info@codenish.com>
  * @license    https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
  */
 
@@ -300,14 +300,14 @@ class ArticleRepo extends BaseRepo
     }
 
     /**
-     * 获取文章的相关文章
+     * Get related articles of the article
      * @param  Article  $article
      * @param  int  $limit
      * @return mixed
      */
     public function getRelatedArticles(Article $article, int $limit = 5): mixed
     {
-        // 获取相关文章（通过关联表）
+        // Get related articles (via the association table)
         $relatedArticles = $article->relatedArticles()->with('relatedArticle.translation')
             ->whereHas('relatedArticle', function ($query) {
                 $query->where('active', true);
@@ -316,7 +316,7 @@ class ArticleRepo extends BaseRepo
             ->get()
             ->pluck('relatedArticle');
 
-        // 如果相关文章不足，按分类获取更多
+        // If there are not enough related articles, get more by category
         if ($relatedArticles->count() < $limit && $article->catalog_id) {
             $additionalArticles = $this->builder([
                 'active'     => true,
@@ -334,7 +334,7 @@ class ArticleRepo extends BaseRepo
     }
 
     /**
-     * 获取文章的相关商品
+     * Get related products of the article
      * @param  Article  $article
      * @param  int  $limit
      * @return mixed

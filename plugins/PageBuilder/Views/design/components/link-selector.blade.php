@@ -99,7 +99,7 @@
         </template>
       </div>
       <div slot="footer" class="link-dialog-footer">
-        <el-button type="primary" @click="linkDialogConfirm">确 定</el-button>
+        <el-button type="primary" @click="linkDialogConfirm">Sure</el-button>
       </div>
     </el-dialog>
   </div>
@@ -211,12 +211,12 @@
         });
       }
     },
-    
+
     mounted() {
       // 监听窗口大小改变，重新计算显示方向
       window.addEventListener('resize', this.handleResize);
     },
-    
+
     beforeDestroy() {
       // 移除事件监听器
       window.removeEventListener('resize', this.handleResize);
@@ -296,20 +296,20 @@
         this.$nextTick(() => {
           const selectorElement = this.$el.querySelector('.selector-type');
           if (!selectorElement) return;
-          
+
           const rect = selectorElement.getBoundingClientRect();
           const viewportHeight = window.innerHeight;
           const dropdownHeight = 200; // 最大高度
           const margin = 20; // 预留边距
-          
+
           // 计算下方可用空间
           const spaceBelow = viewportHeight - rect.bottom - margin;
           // 计算上方可用空间
           const spaceAbove = rect.top - margin;
-          
+
           // 如果下方空间不足且上方空间足够，则向上显示
           this.shouldShowUpward = spaceBelow < dropdownHeight && spaceAbove >= dropdownHeight;
-          
+
           // 调试信息（可选）
           console.log('Dropdown direction calculation:', {
             spaceBelow,

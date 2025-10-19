@@ -36,5 +36,5 @@ return [
     'region'            => 'Region',
     'cdn_domain'        => 'CDN 域名',
     'optional'          => '可选',
-    'create_folder'     => '新建文件夹',
+    'create_folder'     => 'Create a new folder',
 ];

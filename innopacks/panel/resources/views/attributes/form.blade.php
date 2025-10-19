@@ -123,9 +123,9 @@
 
     $(document).on('click', '.delete-value', function () {
       const id = $(this).closest('tr').data('id');
-      
+
       layer.load(2, { shade: [0.3, '#fff'] });
-      
+
       $.ajax({
         url: urls.base_url + '/attribute_values/' + id,
         method: 'DELETE',
@@ -147,7 +147,7 @@
       let url = id ? `${urls.base_url}/attribute_values/${id}` : `${urls.base_url}/attribute_values`;
       let method = id ? 'PUT' : 'POST';
 
-      // 显示加载层
+      // Show loading overlay
       layer.load(2, { shade: [0.3, '#fff'] });
 
       $.ajax({
@@ -164,7 +164,7 @@
           inno.msg(err.message)
         },
         complete: () => {
-          // 关闭加载层
+          // Hide loading overlay
           layer.closeAll('loading');
         }
       });

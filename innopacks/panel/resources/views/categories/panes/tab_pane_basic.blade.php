@@ -1,5 +1,5 @@
 <div class="tab-pane fade show active mt-3" id="basic-tab-pane" role="tabpanel" aria-labelledby="basic-tab" tabindex="0">
-  {{-- 分类名称多语言输入 --}}
+  {{-- Category name multi-language input --}}
   <div class="mb-3 col-12 col-md-8">
     <div class="mb-1 fs-6">{{ panel_trans('category.name') }}</div>
     @foreach (locales() as $locale)
@@ -21,21 +21,21 @@
       </div>
     @endforeach
     <div class="mt-1 text-muted small">
-      <i class="bi bi-info-circle me-1"></i>{{ panel_trans('category.name') }}为必填项
+      <i class="bi bi-info-circle me-1"></i>{{ panel_trans('category.name') }}Required
     </div>
   </div>
 
-  {{-- 主图片（统一，不区分语言） --}}
+  {{-- Main image (same, regardless of language) --}}
   <div class="mb-3 col-12 col-md-8">
     <x-common-form-image title="{{ panel_trans('category.image') }}" name="image"
                         value="{{ old('image', $category->image ?? '') }}"/>
-    <div class="form-text">{{ panel_trans('category.image_description') ?? '分类主图片' }}</div>
+    <div class="form-text">{{ panel_trans('category.image_description') ?? 'Category main image' }}</div>
   </div>
 
-  {{-- 启用状态 --}}
+  {{-- Enabled Status --}}
   <div class="mb-3 col-12 col-md-8">
     <x-common-form-switch-radio title="{{ panel_trans('common.whether_enable') }}" name="active"
-      :value="old('active', $category->active ?? true)" 
+      :value="old('active', $category->active ?? true)"
       placeholder="{{ panel_trans('common.whether_enable') }}" />
   </div>
 </div>
